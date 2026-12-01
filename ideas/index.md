@@ -2,7 +2,13 @@
 title: Ideas
 permalink: /ideas
 ---
+{% assign ideas = site.pages | where_exp: "p", "p.dir == '/ideas/'" | where_exp: "p", "p.name != 'index.md'" | sort: "title" %}
+{%- for idea in ideas %}
+- [{{ idea.title }}]({{ idea.url | relative_url }}){% if idea.summary %}: {{ idea.summary }}{% endif %}
+{%- endfor %}
+- [Encryption once AI solves computational hardness problems](https://github.com/Jeadie/vernam)
 
+<!--
 ## Potential Businesses 
 - On-chain product reviews. 
   - On purchase, link `purchaser_pk` with `purchase_id`
@@ -22,7 +28,7 @@ permalink: /ideas
   - Two parts:
     - Farcaster protocol: Build core protocol and network for real estate interactions (i.e. houses as NFTs, interactions with properties, user identity, signature and verification)
     - Warpcaster: Boostrap protocol by building the first commercial application that provides value. Encourage others to build on the protocol. 
-  - Current Real estate DeFI build projects/products that aren't sufficiently decentralised --> don't scale. 
+  - Current Real estate DeFI build projects/products that aren't sufficiently decentralised -> don't scale. 
 - Robotic arm (or 3D printer like) painting
   - Simpliest process: Image, k-means, for each k: paint a dot per pixel in cluster, change to next colour. Optimise colour order and choice to minimise paint reuse.
 - Generative AI version of unsplash.com but with proper credit/profit assignment.
@@ -59,4 +65,4 @@ permalink: /ideas
 ## Open-source
 - IaC framework for automatic SOC 2 compliance. 
   - E.g. A terraform provider/plugin such that all infrastructure provisioned is SOC2 compliant by default. May have to be more than just IaC.
- 
+ -->

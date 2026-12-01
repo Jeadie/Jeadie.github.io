@@ -6,7 +6,7 @@ header_pages:
   # - note.md
   # - blog.md
   # - now.md
-  # - ideas.md
+  - ideas/index.md
 
 kramdown:
   math_engine: mathjax
