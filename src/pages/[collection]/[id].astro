@@ -1,0 +1,32 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { titleOf, updatedOf } from '../../lib/entries';
+
+export async function getStaticPaths() {
+  const names = ['note', 'ideas', 'blog'] as const;
+  const groups = await Promise.all(names.map((name) => getCollection(name)));
+  return groups.flat().map((entry) => ({
+    params: { collection: entry.collection, id: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'note' | 'ideas' | 'blog'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const words = entry.body?.split(/\s+/).length ?? 0;
+---
+
+<Article
+  title={titleOf(entry)}
+  crumbs={[entry.collection, entry.id]}
+  updated={updatedOf(entry)}
+  minutes={Math.max(1, Math.round(words / 230))}
+  description={entry.data.summary}
+>
+  <Content />
+</Article>

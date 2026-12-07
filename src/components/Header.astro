@@ -1,0 +1,106 @@
+---
+const links = [
+  { href: '/cv', label: 'cv' },
+  { href: '/ideas', label: 'ideas' },
+];
+const path = Astro.url.pathname.replace(/\.html$/, '');
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand mono" aria-label="Home">
+      <span class="dot" aria-hidden="true"></span>jack eadie
+    </a>
+    <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} class="mono" aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <button type="button" class="theme mono" id="theme-toggle" aria-label="Toggle colour theme">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark =
+      root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.25rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  nav a {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav a[aria-current='page'] {
+    color: var(--fg);
+  }
+  nav a[aria-current='page']::before {
+    content: '/';
+    color: var(--accent);
+    margin-right: 0.1em;
+  }
+  .theme {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    width: 1.9rem;
+    height: 1.9rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .theme:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+</style>

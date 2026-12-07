@@ -11,7 +11,7 @@ BERT introduces two new pre-training mechanism that provides an excellent base m
 ## Architecture
 Standard bidirectional transformer. Added segment embedding.
 
-![](bert-input-tokenizer.png)
+![](/note/bert-input-tokenizer.png)
 Three parts:
  1. Token Embedding
  2. Segment Embedding (important because so pretraining can handle the concept of segments in downstream tasks (e.g. Q+A))

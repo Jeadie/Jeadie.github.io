@@ -1,0 +1,93 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+
+const home = await getEntry('pages', 'index');
+if (!home) throw new Error('src/content/pages/index.md is missing');
+const { Content } = await render(home);
+const ideas = await getCollection('ideas');
+---
+
+<Base>
+  <section class="hero">
+    <p class="label">Member of Technical Staff · Spice AI</p>
+    <h1>Jack Eadie</h1>
+    <p class="lede">
+      Database engineer. I work on federated query, search, and distributed systems at{' '}
+      <a href="https://spice.ai">Spice AI</a>.
+    </p>
+    <p class="links mono">
+      <a href="/cv">cv →</a>
+      <a href="https://github.com/jeadie">github →</a>
+      <a href="https://www.linkedin.com/in/jack-eadie">linkedin →</a>
+    </p>
+  </section>
+
+  <div class="prose">
+    <Content />
+  </div>
+
+  <section class="section">
+    <h2 class="label">Ideas</h2>
+    <EntryList entries={ideas} base="/ideas" />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 4.5rem 0 3rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  /* Faint engineering grid behind the hero, fading out at the edges. */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 -50vw;
+    z-index: -1;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    mask-image: radial-gradient(ellipse 60% 90% at 30% 40%, #000 30%, transparent 75%);
+  }
+  .label {
+    margin: 0 0 1rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 8vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+  }
+  .lede {
+    max-width: 34rem;
+    margin: 1.25rem 0 1.75rem;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+  .links a {
+    text-decoration: none;
+    color: var(--fg);
+  }
+  .links a:hover {
+    color: var(--accent);
+  }
+  .section {
+    margin-top: 3.5rem;
+  }
+  .section h2 {
+    margin: 0 0 1rem;
+    font-weight: 500;
+  }
+</style>

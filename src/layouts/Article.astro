@@ -1,0 +1,88 @@
+---
+import Base from './Base.astro';
+import { formatDate } from '../lib/entries';
+
+interface Props {
+  title: string;
+  /** Path segments shown above the title, e.g. ['note', 'hnsw']. */
+  crumbs: string[];
+  updated?: Date;
+  minutes?: number;
+  description?: string;
+}
+
+const { title, crumbs, updated, minutes, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <article>
+    <header class="head">
+      <p class="crumbs mono">
+        <a href="/">~</a>
+        {
+          crumbs.map((c, i) => (
+            <>
+              <span class="sep">/</span>
+              {i < crumbs.length - 1 ? <a href={'/' + crumbs.slice(0, i + 1).join('/')}>{c}</a> : <span>{c}</span>}
+            </>
+          ))
+        }
+      </p>
+      <h1>{title}</h1>
+      {
+        (updated || minutes) && (
+          <p class="meta mono">
+            {updated && (
+              <span>
+                updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+              </span>
+            )}
+            {minutes && <span>{minutes} min read</span>}
+          </p>
+        )
+      }
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding: 3.5rem 0 2rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .crumbs {
+    margin: 0 0 1rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .crumbs a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .crumbs a:hover {
+    color: var(--accent);
+  }
+  .sep {
+    color: var(--faint);
+    margin: 0 0.35em;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4.5vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 650;
+    text-wrap: balance;
+  }
+  .meta {
+    display: flex;
+    gap: 1.25rem;
+    margin: 1rem 0 0;
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+</style>

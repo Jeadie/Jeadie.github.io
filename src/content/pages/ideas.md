@@ -2,10 +2,6 @@
 title: Ideas
 permalink: /ideas
 ---
-{% assign ideas = site.pages | where_exp: "p", "p.dir == '/ideas/'" | where_exp: "p", "p.name != 'index.md'" | sort: "title" %}
-{%- for idea in ideas %}
-- [{{ idea.title }}]({{ idea.url | relative_url }}){% if idea.summary %}: {{ idea.summary }}{% endif %}
-{%- endfor %}
 - [Encryption once AI solves computational hardness problems](https://github.com/Jeadie/vernam)
 
 <!--

@@ -5,7 +5,7 @@ title: Consistency Models
 Link: https://arxiv.org/pdf/2303.01469.pdf
 
 ## Overview
-![](../assets/consistency-models.png)
+![](/assets/consistency-models.png)
 - Diffusion models have been the key breakthrough in recent generative models across many modalities (image, video, audio, etc).
 - Diffusion models require an iterative approach to generate their outputs (generally, iterating from random noise, conditioned on input text), leading to slow sampling speeds, problems for real-time use, higher resource demands (to some extent)
   - _"the iterative generation procedure of diffusion models typically requires 10–2000 times more compute "_

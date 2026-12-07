@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, titleOf, updatedOf } from '../lib/entries';
+
+interface Props {
+  entries: CollectionEntry<'note' | 'ideas' | 'blog'>[];
+  base: string;
+}
+
+const { entries, base } = Astro.props;
+const rows = entries
+  .map((e) => ({ id: e.id, title: titleOf(e), summary: e.data.summary, updated: updatedOf(e) }))
+  .sort((a, b) => (b.updated?.getTime() ?? 0) - (a.updated?.getTime() ?? 0));
+---
+
+<ul class="entries">
+  {
+    rows.map((r) => (
+      <li>
+        <a href={`${base}/${r.id}`}>
+          <span class="title">{r.title}</span>
+          {r.updated && (
+            <time class="mono" datetime={r.updated.toISOString()}>
+              {formatDate(r.updated)}
+            </time>
+          )}
+        </a>
+        {r.summary && <p class="summary">{r.summary}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .entries {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+  li {
+    border-bottom: 1px solid var(--border);
+  }
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    text-decoration: none;
+  }
+  .title {
+    font-weight: 500;
+  }
+  a:hover .title {
+    color: var(--accent);
+  }
+  time {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+  .summary {
+    margin: -0.5rem 0 0.8rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+</style>

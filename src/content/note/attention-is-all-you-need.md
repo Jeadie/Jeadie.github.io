@@ -12,7 +12,7 @@ The Transformer uses self-attention mechanisms to compute representations of inp
 The paper's key contribution is the introduction of the self-attention mechanism, which allows the model to selectively attend to different parts of the input sequence, and thereby improve its ability to model long-range dependencies. The Transformer also introduces positional encodings to provide the model with information about the position of each element in the input sequence.
 
 ## Architecture
-![](transformer_architecture.png)
+![](/note/transformer_architecture.png)
 
 ### Encoder
  - Multi-head attention, then standard ANN as layer.
