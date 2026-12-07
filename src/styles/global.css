@@ -63,6 +63,8 @@ body {
   font: 400 1rem/1.7 var(--sans);
   font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
+  /* The hero grid bleeds past the column; never let it scroll sideways. */
+  overflow-x: clip;
 }
 
 .container {

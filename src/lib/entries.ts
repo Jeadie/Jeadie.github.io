@@ -8,11 +8,11 @@ export function titleOf(entry: Entry): string {
   return entry.data.title ?? entry.body?.match(/^#\s+(.+)$/m)?.[1].trim() ?? entry.id;
 }
 
-/** Date of the last commit that touched the file. CI needs full history. */
+/** Date of the last content edit, ignoring renames. CI needs full history. */
 export function updatedOf(entry: Entry): Date | undefined {
   if (!entry.filePath) return undefined;
   try {
-    const out = execFileSync('git', ['log', '-1', '--follow', '--format=%cI', '--', entry.filePath], {
+    const out = execFileSync('git', ['log', '-1', '--follow', '--diff-filter=AM', '--format=%cI', '--', entry.filePath], {
       encoding: 'utf8',
     }).trim();
     return out ? new Date(out) : undefined;
