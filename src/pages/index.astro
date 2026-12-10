@@ -6,88 +6,129 @@ import EntryList from '../components/EntryList.astro';
 const home = await getEntry('pages', 'index');
 if (!home) throw new Error('src/content/pages/index.md is missing');
 const { Content } = await render(home);
-const ideas = await getCollection('ideas');
+const [notes, blog, ideas] = await Promise.all([getCollection('note'), getCollection('blog'), getCollection('ideas')]);
+
+const groups = [
+  { id: 'blog', label: 'Blog', href: '/blog', entries: blog },
+  { id: 'notes', label: 'Notes', href: '/note', entries: notes },
+  { id: 'ideas', label: 'Ideas', href: '/ideas', entries: ideas },
+];
+const total = groups.reduce((n, g) => n + g.entries.length, 0);
 ---
 
 <Base>
   <section class="hero">
-    <p class="label">Member of Technical Staff · Spice AI</p>
-    <h1>Jack Eadie</h1>
-    <p class="lede">
-      Database engineer. I work on federated query, search, and distributed systems at{' '}
-      <a href="https://spice.ai">Spice AI</a>.
-    </p>
-    <p class="links mono">
-      <a href="/cv">cv →</a>
-      <a href="https://github.com/jeadie">github →</a>
-      <a href="https://www.linkedin.com/in/jack-eadie">linkedin →</a>
+    <p class="role">Member of Technical Staff · Spice AI</p>
+    <p class="links">
+      <a href="/cv">cv</a>
+      <a href="https://github.com/jeadie">github</a>
+      <a href="https://www.linkedin.com/in/jack-eadie">linkedin</a>
     </p>
   </section>
+
+  <section class="summary" aria-label="Contents">
+    <p class="label">Contents</p>
+    {
+      groups.map((g) => (
+        <p class="leader">
+          <a href={`#${g.id}`}>{g.label}</a>
+          <span class="dots" aria-hidden="true" />
+          <span class="n">{g.entries.length}</span>
+        </p>
+      ))
+    }
+    <p class="leader grand">
+      <span>Total</span>
+      <span class="dots" aria-hidden="true" />
+      <span class="n">{total}</span>
+    </p>
+  </section>
+
+  <hr class="cut" />
 
   <div class="prose">
     <Content />
   </div>
 
-  <section class="section">
-    <h2 class="label">Ideas</h2>
-    <EntryList entries={ideas} base="/ideas" />
-  </section>
+  {
+    groups.map((g) => (
+      <section class="group" id={g.id}>
+        <hr class="cut double" />
+        <h2>
+          <a href={g.href}>{g.label}</a>
+        </h2>
+        <EntryList entries={g.entries} base={g.href} />
+      </section>
+    ))
+  }
 </Base>
 
 <style>
   .hero {
-    position: relative;
-    padding: 4.5rem 0 3rem;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 0.25rem 0 0.5rem;
   }
-  /* Faint engineering grid behind the hero, fading out at the edges. */
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0 -50vw;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 2rem 2rem;
-    mask-image: radial-gradient(ellipse 60% 90% at 30% 40%, #000 30%, transparent 75%);
-  }
-  .label {
-    margin: 0 0 1rem;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(2.4rem, 8vw, 3.5rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    font-weight: 700;
-  }
-  .lede {
-    max-width: 34rem;
-    margin: 1.25rem 0 1.75rem;
-    font-size: 1.125rem;
-    color: var(--muted);
+  .role {
+    margin: 0 0 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-wrap: balance;
   }
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.25rem;
+    justify-content: center;
+    gap: 0.25rem 2.5ch;
     margin: 0;
     font-size: 0.8125rem;
   }
-  .links a {
-    text-decoration: none;
-    color: var(--fg);
-  }
-  .links a:hover {
+  .links a::after {
+    content: ' →';
     color: var(--accent);
   }
-  .section {
-    margin-top: 3.5rem;
+  .summary {
+    max-width: 30rem;
+    margin: 1.5rem auto 0;
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
-  .section h2 {
+  .summary .label {
+    margin: 0 0 0.4rem;
+    text-align: center;
+  }
+  .summary .leader {
+    margin: 0.15rem 0;
+  }
+  .summary a {
+    text-decoration: none;
+  }
+  .n {
+    font-variant-numeric: tabular-nums;
+  }
+  .grand {
+    margin-top: 0.5rem !important;
+    padding-top: 0.4rem;
+    border-top: 2px solid var(--ink);
+    font-weight: 700;
+  }
+  .group {
+    margin-top: 2.75rem;
+    scroll-margin-top: 1rem;
+  }
+  .group h2 {
     margin: 0 0 1rem;
-    font-weight: 500;
+    font-family: var(--dot);
+    font-size: 1.9rem;
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .group h2 a {
+    text-decoration: none;
   }
 </style>

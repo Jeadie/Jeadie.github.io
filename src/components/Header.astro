@@ -1,29 +1,34 @@
 ---
 const links = [
   { href: '/cv', label: 'cv' },
+  { href: '/note', label: 'notes' },
+  { href: '/blog', label: 'blog' },
   { href: '/ideas', label: 'ideas' },
 ];
-const path = Astro.url.pathname.replace(/\.html$/, '');
+const path = Astro.url.pathname.replace(/\.html$/, '') || '/';
+const current = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
 <header class="site-header">
-  <div class="container bar">
-    <a href="/" class="brand mono" aria-label="Home">
-      <span class="dot" aria-hidden="true"></span>jack eadie
-    </a>
-    <nav aria-label="Main">
-      {
-        links.map((l) => (
-          <a href={l.href} class="mono" aria-current={path.startsWith(l.href) ? 'page' : undefined}>
-            {l.label}
-          </a>
-        ))
-      }
-      <button type="button" class="theme mono" id="theme-toggle" aria-label="Toggle colour theme">
-        <span aria-hidden="true">◐</span>
-      </button>
-    </nav>
-  </div>
+  <a href="/" class="brand" aria-label="Jack Eadie, home">Jack Eadie</a>
+  <p class="site">jeadie.xyz</p>
+  <nav aria-label="Main">
+    {
+      links.map((l) => (
+        <a href={l.href} aria-current={current(l.href) ? 'page' : undefined}>
+          {l.label}
+        </a>
+      ))
+    }
+    <button type="button" class="theme" id="theme-toggle" aria-label="Toggle colour theme">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </nav>
+  <hr class="cut" />
+  <p class="route leader">
+    <span>ROUTE</span><span class="dots" aria-hidden="true"></span><span class="path">{path}</span>
+  </p>
+  <hr class="cut" />
 </header>
 
 <script>
@@ -42,65 +47,75 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
 
 <style>
   .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-  .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 3.25rem;
+    text-align: center;
   }
   .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: 0.875rem;
-    font-weight: 600;
+    display: inline-block;
+    font-family: var(--dot);
+    font-size: clamp(2.3rem, 9vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     text-decoration: none;
   }
-  .dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+  .site {
+    margin: 0.6rem 0 0.9rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
   nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem;
+    justify-content: center;
+    gap: 0.25rem 1.6ch;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
   nav a {
-    font-size: 0.8125rem;
-    color: var(--muted);
     text-decoration: none;
+    color: var(--ink);
+    padding: 0.1rem 0.3ch;
   }
   nav a[aria-current='page'] {
-    color: var(--fg);
+    background: var(--ink);
+    color: var(--paper);
   }
-  nav a[aria-current='page']::before {
-    content: '/';
-    color: var(--accent);
-    margin-right: 0.1em;
+  nav a[aria-current='page']:hover {
+    background: var(--accent);
   }
   .theme {
     background: none;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--muted);
+    border: 1.5px dashed var(--rule);
+    border-radius: 0;
+    color: var(--ink);
     width: 1.9rem;
-    height: 1.9rem;
+    height: 1.7rem;
     cursor: pointer;
+    font: inherit;
     font-size: 0.9rem;
     line-height: 1;
   }
   .theme:hover {
     color: var(--accent);
     border-color: var(--accent);
+  }
+  .cut {
+    margin: 1rem 0;
+  }
+  .route {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-align: left;
+  }
+  .path {
+    color: var(--ink);
+    overflow-wrap: anywhere;
   }
 </style>

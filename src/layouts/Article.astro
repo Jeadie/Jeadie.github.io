@@ -17,7 +17,7 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
 <Base title={title} description={description}>
   <article>
     <header class="head">
-      <p class="crumbs mono">
+      <p class="crumbs">
         <a href="/">~</a>
         {
           crumbs.map((c, i) => (
@@ -31,16 +31,25 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
       <h1>{title}</h1>
       {
         (updated || minutes) && (
-          <p class="meta mono">
+          <div class="meta">
             {updated && (
-              <span>
-                updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
-              </span>
+              <p class="leader">
+                <span>Updated</span>
+                <span class="dots" aria-hidden="true" />
+                <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+              </p>
             )}
-            {minutes && <span>{minutes} min read</span>}
-          </p>
+            {minutes && (
+              <p class="leader">
+                <span>Read time</span>
+                <span class="dots" aria-hidden="true" />
+                <span>{minutes} min</span>
+              </p>
+            )}
+          </div>
         )
       }
+      <hr class="cut double" />
     </header>
     <div class="prose">
       <slot />
@@ -50,14 +59,14 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
 
 <style>
   .head {
-    padding: 3.5rem 0 2rem;
-    margin-bottom: 2.25rem;
-    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 0 0;
+    margin-bottom: 2rem;
   }
   .crumbs {
-    margin: 0 0 1rem;
+    margin: 0 0 0.75rem;
     font-size: 0.8125rem;
     color: var(--muted);
+    text-align: center;
   }
   .crumbs a {
     text-decoration: none;
@@ -68,21 +77,30 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
   }
   .sep {
     color: var(--faint);
-    margin: 0 0.35em;
+    margin: 0 0.2ch;
   }
   h1 {
-    margin: 0;
-    font-size: clamp(1.75rem, 4.5vw, 2.4rem);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    font-weight: 650;
+    margin: 0 auto;
+    max-width: 30ch;
+    font-family: var(--dot);
+    font-size: clamp(1.9rem, 6vw, 2.7rem);
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-align: center;
     text-wrap: balance;
   }
   .meta {
-    display: flex;
-    gap: 1.25rem;
-    margin: 1rem 0 0;
-    font-size: 0.75rem;
-    color: var(--faint);
+    max-width: 66ch;
+    margin: 1.5rem auto 0;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .meta p {
+    margin: 0.15rem 0;
+  }
+  .cut {
+    margin: 1.25rem 0 0;
   }
 </style>

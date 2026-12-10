@@ -5,64 +5,137 @@ import { formatDate, titleOf, updatedOf } from '../lib/entries';
 interface Props {
   entries: CollectionEntry<'note' | 'ideas' | 'blog'>[];
   base: string;
+  /** Column heading for the item column. */
+  label?: string;
 }
 
-const { entries, base } = Astro.props;
+const { entries, base, label = 'Item' } = Astro.props;
+// Same reading-time estimate as the article page header.
+const minutesOf = (body?: string) => Math.max(1, Math.round((body?.split(/\s+/).length ?? 0) / 230));
 const rows = entries
-  .map((e) => ({ id: e.id, title: titleOf(e), summary: e.data.summary, updated: updatedOf(e) }))
+  .map((e) => ({
+    id: e.id,
+    title: titleOf(e),
+    summary: e.data.summary,
+    updated: updatedOf(e),
+    minutes: minutesOf(e.body),
+  }))
   .sort((a, b) => (b.updated?.getTime() ?? 0) - (a.updated?.getTime() ?? 0));
+const totalMinutes = rows.reduce((n, r) => n + r.minutes, 0);
 ---
 
-<ul class="entries">
-  {
-    rows.map((r) => (
-      <li>
-        <a href={`${base}/${r.id}`}>
-          <span class="title">{r.title}</span>
-          {r.updated && (
-            <time class="mono" datetime={r.updated.toISOString()}>
-              {formatDate(r.updated)}
-            </time>
-          )}
-        </a>
-        {r.summary && <p class="summary">{r.summary}</p>}
-      </li>
-    ))
-  }
-</ul>
+<table class="entries">
+  <thead>
+    <tr>
+      <th scope="col" class="item">{label}</th>
+      <th scope="col" class="date">Date</th>
+      <th scope="col" class="min">Min</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((r) => (
+        <tr>
+          <td class="item">
+            <a href={`${base}/${r.id}`}>{r.title}</a>
+            {r.summary && <span class="summary">{r.summary}</span>}
+          </td>
+          <td class="date">
+            {r.updated ? <time datetime={r.updated.toISOString()}>{formatDate(r.updated)}</time> : '—'}
+          </td>
+          <td class="min">{r.minutes}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" class="item">{rows.length} {rows.length === 1 ? 'item' : 'items'}</th>
+      <td class="date">Total</td>
+      <td class="min">{totalMinutes}</td>
+    </tr>
+  </tfoot>
+</table>
 
 <style>
   .entries {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--border);
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
-  li {
-    border-bottom: 1px solid var(--border);
+  th,
+  td {
+    padding: 0.5rem 0;
+    vertical-align: top;
+    text-align: left;
   }
-  a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem 0;
+  thead th {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.35rem;
+  }
+  tbody tr + tr td {
+    border-top: 1px dashed var(--rule);
+  }
+  .date,
+  .min {
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .date {
+    width: 11ch;
+    padding-left: 1.5ch;
+  }
+  .min {
+    width: 5ch;
+    padding-left: 1.5ch;
+  }
+  thead .date,
+  thead .min {
+    color: var(--ink);
+  }
+  .item a {
+    font-weight: 500;
     text-decoration: none;
   }
-  .title {
-    font-weight: 500;
-  }
-  a:hover .title {
-    color: var(--accent);
-  }
-  time {
-    flex-shrink: 0;
-    font-size: 0.75rem;
-    color: var(--faint);
+  .item a:hover {
+    text-decoration: underline dotted;
   }
   .summary {
-    margin: -0.5rem 0 0.8rem;
-    font-size: 0.9rem;
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
     color: var(--muted);
+  }
+  tfoot th,
+  tfoot td {
+    border-top: 2px solid var(--ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  @media (max-width: 30rem) {
+    .entries {
+      font-size: 0.82rem;
+    }
+    .date,
+    .min {
+      font-size: 0.72rem;
+      padding-left: 1ch;
+    }
+    .date {
+      width: 10ch;
+    }
+    .min {
+      width: 3.5ch;
+    }
   }
 </style>
