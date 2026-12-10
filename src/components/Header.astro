@@ -1,0 +1,121 @@
+---
+const links = [
+  { href: '/cv', label: 'cv' },
+  { href: '/note', label: 'notes' },
+  { href: '/blog', label: 'blog' },
+  { href: '/ideas', label: 'ideas' },
+];
+const path = Astro.url.pathname.replace(/\.html$/, '') || '/';
+const current = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="site-header">
+  <a href="/" class="brand" aria-label="Jack Eadie, home">Jack Eadie</a>
+  <p class="site">jeadie.xyz</p>
+  <nav aria-label="Main">
+    {
+      links.map((l) => (
+        <a href={l.href} aria-current={current(l.href) ? 'page' : undefined}>
+          {l.label}
+        </a>
+      ))
+    }
+    <button type="button" class="theme" id="theme-toggle" aria-label="Toggle colour theme">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </nav>
+  <hr class="cut" />
+  <p class="route leader">
+    <span>ROUTE</span><span class="dots" aria-hidden="true"></span><span class="path">{path}</span>
+  </p>
+  <hr class="cut" />
+</header>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark =
+      root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  .site-header {
+    text-align: center;
+  }
+  .brand {
+    display: inline-block;
+    font-family: var(--dot);
+    font-size: clamp(2.3rem, 9vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .site {
+    margin: 0.6rem 0 0.9rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1.6ch;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink);
+    padding: 0.1rem 0.3ch;
+  }
+  nav a[aria-current='page'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  nav a[aria-current='page']:hover {
+    background: var(--accent);
+  }
+  .theme {
+    background: none;
+    border: 1.5px dashed var(--rule);
+    border-radius: 0;
+    color: var(--ink);
+    width: 1.9rem;
+    height: 1.7rem;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .theme:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .cut {
+    margin: 1rem 0;
+  }
+  .route {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-align: left;
+  }
+  .path {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+</style>

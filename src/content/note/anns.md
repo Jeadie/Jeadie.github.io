@@ -90,7 +90,7 @@ O(n) time and space complexity.
 
 
 ### Hierachical navigable Small world (HNSW)
-See [HNSW notes](./hnsw.md)
+See [HNSW notes](./hnsw)
 
 
 ### Deep Neural Hashing

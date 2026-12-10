@@ -1,0 +1,86 @@
+---
+const year = new Date().getFullYear();
+
+// Decorative barcode: bar widths derived from the site's domain name. It encodes nothing.
+const bars: { x: number; w: number }[] = [];
+let x = 0;
+for (const ch of 'jeadie.xyz/jack-eadie') {
+  const c = ch.charCodeAt(0);
+  for (const bit of [c & 3, (c >> 2) & 3, (c >> 4) & 3]) {
+    const w = bit + 1;
+    bars.push({ x, w });
+    x += w + ((c >> 1) % 2) + 1;
+  }
+}
+const barcodeWidth = x;
+---
+
+<footer class="site-footer">
+  <hr class="cut double" />
+  <p class="leader"><span>GITHUB</span><span class="dots" aria-hidden="true"></span><a href="https://github.com/jeadie">github.com/jeadie</a></p>
+  <p class="leader">
+    <span>LINKEDIN</span><span class="dots" aria-hidden="true"></span><a href="https://www.linkedin.com/in/jack-eadie">in/jack-eadie</a>
+  </p>
+  <hr class="cut" />
+  <p class="thanks">*** Thank you for reading ***</p>
+  <svg
+    class="barcode"
+    viewBox={`0 0 ${barcodeWidth} 40`}
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    {bars.map((b) => <rect x={b.x} y="0" width={b.w} height="40" />)}
+  </svg>
+  <p class="small">
+    <span>© {year} Jack Eadie</span>
+    <a href="#top" onclick="window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return false;">back to top ↑</a>
+  </p>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    font-size: 0.8125rem;
+  }
+  .leader {
+    margin: 0.3rem 0;
+    letter-spacing: 0.06em;
+  }
+  .leader a {
+    text-decoration: none;
+  }
+  .thanks {
+    margin: 0 0 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+  }
+  .barcode {
+    display: block;
+    width: min(100%, 18rem);
+    height: 3.25rem;
+    margin: 0 auto;
+    fill: var(--ink);
+    opacity: 0.9;
+  }
+  .small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .small a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .small a:hover {
+    color: var(--accent);
+  }
+</style>

@@ -5,7 +5,7 @@
 - [InstructGPT](https://arxiv.org/pdf/2203.02155.pdf)
 
 ## GPT (1): Improving Language Understanding by Generative Pre-Training
-![](gpt-architecture-and-task.png)
+![](/note/gpt-architecture-and-task.png)
 - Simple transformer architecture.
 - Pre-trained to perform next word prediction.
 - For downstream tasks, define input sequence pattern, fine-tune with additional, final linear layer.
