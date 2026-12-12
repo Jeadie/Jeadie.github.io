@@ -69,6 +69,7 @@ const size = title.length > 48 ? 'long' : title.length > 24 ? 'mid' : 'short';
     padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(2rem, 5vw, 3.5rem);
   }
   .crumbs {
+    overflow-wrap: anywhere;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5em;
@@ -101,12 +102,16 @@ const size = title.length > 48 ? 'long' : title.length > 24 ? 'mid' : 'short';
     line-height: 0.95;
   }
   .meta {
+    justify-content: space-between;
+    border-top: 2px solid;
+    padding-top: 1rem;
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
     margin: 1.75rem 0 0;
   }
   .body {
+    font-size: clamp(1.1rem, 1.6vw, 1.225rem);
     padding-top: clamp(2.5rem, 6vw, 4rem);
     padding-bottom: 5rem;
   }

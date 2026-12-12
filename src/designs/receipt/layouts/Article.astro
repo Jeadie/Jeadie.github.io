@@ -59,6 +59,7 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
 
 <style>
   .head {
+    overflow-wrap: anywhere;
     padding: 1.25rem 0 0;
     margin-bottom: 2rem;
   }
@@ -83,7 +84,7 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
     margin: 0 auto;
     max-width: 30ch;
     font-family: var(--dot);
-    font-size: clamp(1.9rem, 6vw, 2.7rem);
+    font-size: clamp(2rem, 7vw, 3.25rem);
     font-weight: 850;
     line-height: 1.1;
     letter-spacing: 0.01em;
@@ -91,7 +92,9 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
     text-wrap: balance;
   }
   .meta {
-    max-width: 66ch;
+    border-block: 1px solid var(--rule);
+    padding: .65rem 0;
+    color: var(--accent);
     margin: 1.5rem auto 0;
     font-size: 0.8125rem;
     text-transform: uppercase;

@@ -117,8 +117,9 @@ a:hover {
 .spec {
   width: 100%;
   border-collapse: collapse;
+  overflow-wrap: anywhere;
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   border-top: 2px solid var(--fg);
 }
@@ -130,7 +131,8 @@ a:hover {
   border-bottom: 1px solid var(--hair);
 }
 .spec th {
-  width: 7rem;
+  width: 6rem;
+  white-space: nowrap;
   padding-right: 1rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -290,6 +292,7 @@ a:hover {
   display: block;
   overflow-x: auto;
   border-collapse: collapse;
+  overflow-wrap: anywhere;
   font-size: 0.875rem;
 }
 .prose th,

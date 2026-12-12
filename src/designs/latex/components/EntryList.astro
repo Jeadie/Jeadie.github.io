@@ -16,7 +16,7 @@ const rows = entries
 const short = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<ol class="toc">
+<ol class:list={["toc", { marginal: section }]}>
   {
     rows.map((r, i) => (
       <li>
@@ -82,5 +82,15 @@ const short = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year:
     font-size: 0.92rem;
     font-style: italic;
     color: var(--grey);
+  }
+  .marginal li { padding-left: 0 }
+  .marginal .row { display: grid; grid-template-columns: 2.2em 1fr }
+  .marginal .leader { display: none }
+  .marginal time { grid-column: 2; color: var(--grey); font-size: .9rem }
+  @media (max-width: 33rem) {
+    li { padding-left: 0 }
+    .row { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); overflow-wrap: anywhere }
+    .leader { display: none }
+    time { grid-column: 2 }
   }
 </style>

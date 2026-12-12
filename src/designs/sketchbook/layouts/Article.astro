@@ -55,10 +55,12 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
 <style>
   /* Every block here is a whole number of ruled lines tall. */
   .head {
+    overflow-wrap: anywhere;
     position: relative;
     padding-top: calc(var(--line) * 2);
     margin-bottom: var(--line);
   }
+  .prose { font-size: 1.15rem }
   .crumbs {
     margin: 0;
     font-size: 1.35rem;
@@ -79,11 +81,13 @@ const { title, crumbs, updated, minutes, description } = Astro.props;
   }
   h1 {
     margin: 0;
-    font-size: clamp(2.6rem, 7vw, 3.4rem);
+    font-size: clamp(2.75rem, 8vw, 4rem);
     font-weight: 700;
     line-height: calc(var(--line) * 2);
     letter-spacing: 0;
     text-wrap: balance;
+    color: var(--pen);
+    margin-block: var(--line);
   }
   .note {
     display: flex;

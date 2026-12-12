@@ -123,7 +123,9 @@ a:not([href*=':']):hover {
 }
 .maketitle h1 {
   margin: 0;
-  font-size: 1.95rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
   font-weight: 500;
   line-height: 1.2;
   text-wrap: balance;
@@ -134,11 +136,11 @@ a:not([href*=':']):hover {
 }
 .maketitle .affil {
   margin: 0.15rem 0 0;
-  font-size: 0.98rem;
+  font-size: 1.175rem;
 }
 .maketitle .contact {
   margin: 0.15rem 0 0;
-  font: 0.86rem/1.5 var(--tt);
+  font: 1rem/1.5 var(--tt);
 }
 .maketitle .date {
   margin: 1.1rem 0 0;
@@ -149,14 +151,14 @@ a:not([href*=':']):hover {
 .abstract {
   margin: 1.5rem auto 2rem;
   max-width: 30rem;
-  font-size: 0.96rem;
+  font-size: 1.06rem;
   text-align: justify;
   hyphens: auto;
 }
 .abstract h2 {
   margin: 0 0 0.35rem;
   text-align: center;
-  font-size: 0.96rem;
+  font-size: 1.06rem;
   font-weight: 700;
 }
 .abstract p {
@@ -333,7 +335,7 @@ a:not([href*=':']):hover {
 /* \begin{quote} */
 .prose blockquote {
   margin: 0.8rem 2em;
-  font-size: 0.96rem;
+  font-size: 1.06rem;
 }
 
 .prose img {

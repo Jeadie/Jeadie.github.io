@@ -11,8 +11,12 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
 <header class="site-header">
-  <a href="/" class="brand" aria-label="Jack Eadie, home">Jack Eadie</a>
-  <p class="site">jeadie.xyz</p>
+  {path === '/' ? (
+    <div class="mast">
+      <h1 class="brand">Jack Eadie</h1>
+      <p class="site">jeadie.xyz</p>
+    </div>
+  ) : <a href="/" class="brand" aria-label="Jack Eadie, home">Jack Eadie</a>}
   <nav aria-label="Main">
     {
       links.map((l) => (
@@ -25,10 +29,6 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
       <span aria-hidden="true">◐</span>
     </button>
   </nav>
-  <hr class="cut" />
-  <p class="route leader">
-    <span>ROUTE</span><span class="dots" aria-hidden="true"></span><span class="path">{path}</span>
-  </p>
   <hr class="cut" />
 </header>
 
@@ -60,19 +60,40 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
     text-transform: uppercase;
     text-decoration: none;
   }
+  .mast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.5rem;
+  }
+  h1.brand {
+    text-align: left;
+    max-width: 5ch;
+    line-height: .86;
+    font-size: clamp(3.4rem, 15vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -.045em;
+    margin: 0;
+  }
+  a.brand { margin-bottom: 1.25rem }
   .site {
-    margin: 0.6rem 0 0.9rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.3em;
+    margin: 0;
+    font-size: clamp(.7rem, 2.5vw, 1rem);
+    font-weight: 700;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--accent);
+    padding: .28em .6em;
+    border: 4px double;
+    transform: rotate(-13deg);
   }
   nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 0.25rem 1.6ch;
+    justify-content: space-between;
+    border-top: 2px dashed var(--rule);
+    padding-top: .9rem;
+    gap: .25rem;
     font-size: 0.8125rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -107,16 +128,5 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
   }
   .cut {
     margin: 1rem 0;
-  }
-  .route {
-    margin: 0;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    text-align: left;
-  }
-  .path {
-    color: var(--ink);
-    overflow-wrap: anywhere;
   }
 </style>

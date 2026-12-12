@@ -1,0 +1,36 @@
+<svg viewBox="0 0 360 300" fill="none" stroke="var(--pen)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" aria-hidden="true">
+  <!-- Uneven desk shadows. -->
+  <path d="M23 215q162 61 280 41m-223-3q145 28 181 12M214 192l125 21" stroke="var(--pen-soft)" stroke-width="15" />
+  <path d="M32 185q38-20 113 3m-109 5q36-17 107 1M181 198l142 8" stroke-width="1.5" />
+  <!-- Plant in a little pot. -->
+  <g transform="translate(73 122) rotate(-9)">
+    <path d="M0 0C-72-7-69-63-61-61Q-29-55 0 0Q-37-83-4-98Q18-75 0 0Q12-76 50-68Q64-33 0 0" fill="var(--hl-green)"/>
+    <path d="M-47-42Q-12-14 0 0L-6-73M0 0Q14-26 40-51" stroke-width="2"/>
+    <path d="M-33-6q37 6 66 0l-6 49q-21 11-52-1z" fill="var(--card)"/>
+    <path d="M-38-8l2 12q34 8 71 2l1-14q-37 6-74 0" fill="var(--hl-pink)"/>
+    <path d="M-25 12l8 26m-2-24 7 24m-1-21 6 19" stroke-width="1.5"/>
+  </g>
+  <!-- Screen, hinge, keyboard and trackpad. -->
+  <path d="M94 177l31-119q2-7 10-6l166 23q7 0 4 9l-33 123-93 47-162-38 2-8z" fill="var(--card)" />
+  <path d="M94 176l178 30-1-7-172-28-78 36 159 39 91-47m-91 47v7" />
+  <path d="M112 160l26-94q75 10 151 22l-26 97z" fill="var(--pen-soft)" />
+  <path d="M173 102l-23 14 15 18m61-23 14 17-23 11M215 94l-35 62" stroke-width="5"/>
+  <path d="M105 184l143 25-37 18-143-28zM92 191l141 25m-151-21 141 26M85 211l42 8-11 6-42-9z" stroke-width="2"/>
+  {Array.from({length: 10}, (_,i) => <path d={`M${118 + 13*i} ${186 + i*2.35}l-35 15`} stroke-width="1.5" />)}
+  <path d="M275 204l31-115M270 210l9-5 26-101" stroke-width="1.5"/>
+  <!-- Tea. -->
+  <path d="M325 221c32-18 33 26-5 25" stroke-width="7" />
+  <path d="M263 212q9 46 13 47 30 13 46-1l8-46" fill="var(--card)"/>
+  <path d="M264 213c-5-13 67-16 66 0 0 14-63 14-66 0z" fill="var(--hl-yellow)"/>
+  <path d="M272 216q18-10 50-2m-35-22c8-13-9-17 4-30m12 27c13-12-7-21 6-34" stroke-width="2"/>
+  <path d="M282 236l3 4m22-3-2 4m-16 4q5 9 12 0M159 31l-4-18m15 17 6-14m7 19 13-9M330 84l16-8m-18-2 9-16" />
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    grid-area: desk;
+    align-self: center;
+    transform: rotate(-4deg);
+  }
+</style>

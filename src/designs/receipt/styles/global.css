@@ -99,9 +99,12 @@ body {
   animation: feed 700ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
   background-color: var(--paper);
   /* Safelight spill across the top of the slip (dark mode only). */
-  background-image: radial-gradient(ellipse 120% 40% at 50% 0%, var(--glow), transparent 75%);
-  filter: drop-shadow(0 1px 1px var(--shadow)) drop-shadow(0 10px 18px var(--shadow));
+  background-image:
+    linear-gradient(90deg, var(--paper-2), transparent 7%, transparent 92%, var(--paper-2)),
+    radial-gradient(ellipse 120% 40% at 50% 0%, var(--glow), transparent 75%);
+  filter: drop-shadow(1px 2px 1px var(--shadow)) drop-shadow(9px 15px 13px var(--shadow));
 }
+
 .slip::before,
 .slip::after {
   content: '';
@@ -388,4 +391,8 @@ a:hover {
     transition: none !important;
     animation: none !important;
   }
+}
+
+.slip:has(.mast) {
+  --slip: 35rem;
 }

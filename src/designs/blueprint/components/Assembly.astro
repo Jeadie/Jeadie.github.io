@@ -1,0 +1,40 @@
+---
+const levels = [62, 140, 218];
+---
+<svg viewBox="0 0 400 320" fill="none" stroke="currentColor" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5">
+      <path d="M0 5 5 0" />
+    </pattern>
+  </defs>
+  <path d="M200 2V318M30 140H370M100 62V254M300 62V254" stroke-dasharray="10 4 2 4" opacity=".7" />
+  {levels.map(y => (
+    <g transform={`translate(200 ${y})`}>
+      <path d="M-100 0V30a100 36 0 0 0 200 0V0" fill="var(--bg)" stroke-width="2"/>
+      <path d="M-100 0V30a100 36 0 0 0 100 36V36a100 36 0 0 1-100-36" fill="url(#hatch)" />
+      <path d="M-100 30a100 36 0 0 1 200 0" stroke-dasharray="3 4" opacity=".6" />
+      <ellipse rx="100" ry="36" fill="var(--bg)" stroke-width="2" />
+      <ellipse rx="89" ry="30" />
+      <ellipse rx="38" ry="13" fill="url(#hatch)" />
+      <ellipse rx="25" ry="8" fill="var(--bg)" />
+      <path d="M-110 0H110M0-40V40" stroke-dasharray="12 4 2 4"/>
+      {[34,46,58].map((x,i) => <circle cx={x} cy={48-i*2.3} r="3" fill="var(--accent)" stroke="none"/>)}
+    </g>
+  ))}
+  <path d="M85 62H42M85 218H42M52 62V218M47 73l5-11 5 11m-10 134 5 11 5-11M305 62H357M305 92H357M346 35V123M341 51l5 11 5-11m-10 52 5-11 5 11" />
+  <g stroke="var(--accent)">
+    <path d="M200 0V315" stroke-dasharray="18 4 2 4" />
+    <path d="M230 218h38l70 70h44M222 62l52-52h54"/>
+    <circle cx="230" cy="218" r="3" fill="var(--accent)"/>
+    <circle cx="222" cy="62" r="3" fill="var(--accent)"/>
+  </g>
+</svg>
+
+<style>
+  svg {
+    color: var(--ink);
+    width: 100%;
+    max-width: 28rem;
+    justify-self: center;
+  }
+</style>

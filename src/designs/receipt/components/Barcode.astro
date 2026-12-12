@@ -1,0 +1,35 @@
+---
+// Decorative barcode: bar widths derived from the site's domain name. It encodes nothing.
+const bars: { x: number; w: number }[] = [];
+let x = 0;
+for (const ch of 'jeadie.xyz/jack-eadie') {
+  const c = ch.charCodeAt(0);
+  for (const bit of [c & 3, (c >> 2) & 3, (c >> 4) & 3]) {
+    const w = bit + 1;
+    bars.push({ x, w });
+    x += w + ((c >> 1) % 2) + 1;
+  }
+}
+const barcodeWidth = x;
+---
+
+<svg
+  class="barcode"
+  viewBox={`0 0 ${barcodeWidth} 40`}
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  {bars.map((b) => <rect x={b.x} y="0" width={b.w} height="40" />)}
+</svg>
+
+<style>
+  .barcode {
+    display: block;
+    width: min(100%, 18rem);
+    height: 3.25rem;
+    margin: 0 auto;
+    fill: var(--ink);
+    opacity: 0.9;
+  }
+</style>

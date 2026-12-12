@@ -142,7 +142,7 @@ a:hover {
   position: relative;
   border: 1px solid var(--border);
   background: var(--panel);
-  padding: 2rem 1.75rem 1.75rem;
+  padding: clamp(1.6rem, 5vw, 4rem) clamp(1rem, 6vw, 5rem);
 }
 .panel::before {
   content: '';
@@ -320,4 +320,17 @@ a:hover {
 }
 :root[data-theme='dark'] .astro-code span {
   color: var(--shiki-dark) !important;
+}
+
+body:has(.hero) {
+  --measure: 66rem;
+}
+.prose {
+  max-width: 39rem;
+  margin-inline: auto;
+  font-size: 1.1rem;
+}
+.prose h1, .prose h2 {
+  font-size: 1.55rem;
+  letter-spacing: -.035em;
 }

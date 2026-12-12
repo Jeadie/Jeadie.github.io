@@ -2,6 +2,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EntryList from '../components/EntryList.astro';
+import Assembly from '../components/Assembly.astro';
 import { formatDate, updatedOf } from '../../../lib/entries';
 
 const home = await getEntry('pages', 'index');
@@ -13,23 +14,21 @@ const rev = updatedOf(home);
 
 <Base>
   <section class="hero">
+    <div class="name">
+      <p class="label">Database engineer</p>
+      <h1>Jack Eadie</h1>
+      <p class="lede">
+        I work on federated query, search, and distributed systems at <a href="https://spice.ai">Spice AI</a>.
+      </p>
+    </div>
+    <Assembly />
     <div class="titleblock">
-      <div class="cell name">
-        <span class="k label">project</span>
-        <h1>Jack Eadie</h1>
-        <p class="lede">
-          Database engineer. I work on federated query, search, and distributed systems at{' '}
-          <a href="https://spice.ai">Spice AI</a>.
-        </p>
-      </div>
-      <div class="cell"><span class="k label">role</span><span class="v">Member of Technical Staff</span></div>
-      <div class="cell"><span class="k label">org</span><span class="v"><a href="https://spice.ai">Spice AI</a></span></div>
-      <div class="cell"><span class="k label">dwg no.</span><span class="v mono">JE-001</span></div>
-      <div class="cell"><span class="k label">rev</span><span class="v mono">{rev ? formatDate(rev) : '—'}</span></div>
-      <div class="cell links mono">
+      <div class="cell"><span class="label">role</span>Member of Technical Staff</div>
+      {rev && <div class="cell"><span class="label">rev</span>{formatDate(rev)}</div>}
+      <div class="links mono">
         <a href="/cv">cv →</a>
-        <a href="https://github.com/jeadie">github →</a>
-        <a href="https://www.linkedin.com/in/jack-eadie">linkedin →</a>
+        <a href="https://github.com/jeadie">github ↗</a>
+        <a href="https://www.linkedin.com/in/jack-eadie">linkedin ↗</a>
       </div>
     </div>
   </section>
@@ -53,76 +52,59 @@ const rev = updatedOf(home);
 
 <style>
   .hero {
-    padding-top: 3.5rem;
-  }
-  .titleblock {
-    position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    border: 1.5px solid var(--ink);
-    background: var(--panel);
-  }
-  .cell {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    min-width: 0;
-    padding: 0.65rem 1rem;
-    border-top: 1px solid var(--border);
-  }
-  .cell:nth-child(even) {
-    border-left: 1px solid var(--border);
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    margin-top: clamp(2rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border: 1px solid var(--ink);
   }
   .name {
-    grid-column: 1 / -1;
-    border-top: 0;
-    padding: 1.5rem 1.25rem 1.5rem;
-  }
-  .name:nth-child(even) {
-    border-left: 0;
-  }
-  .k {
-    font-size: 0.5625rem;
-  }
-  .name .k {
-    font-size: 0.6875rem;
+    padding: clamp(1.25rem, 4vw, 3rem);
   }
   h1 {
-    margin: 0.35rem 0 0;
-    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    margin: 0;
+    font-size: clamp(3rem, 7.6vw, 5.6rem);
     line-height: 1.05;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.065em;
     font-weight: 600;
   }
   .lede {
-    max-width: 34rem;
-    margin: 1rem 0 0;
-    font-size: 1.0625rem;
-    color: var(--muted);
+    max-width: 33ch;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    line-height: 1.45;
   }
-  .v {
-    font-size: 0.875rem;
-  }
-  .v.mono {
-    font-size: 0.8125rem;
-    color: var(--ink);
-  }
-  .links {
-    grid-column: 1 / -1;
-    flex-direction: row;
+  .titleblock {
+    display: flex;
     flex-wrap: wrap;
+    margin-top: 1.5rem;
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--ink);
+    background: var(--panel);
+  }
+  .cell, .links {
+    flex-grow: 1;
+    padding: .8rem 1.25rem;
+    font-size: .95rem;
+    border-right: 1px solid var(--border);
+  }
+  .label { display: block }
+  .links {
+    display: flex;
     gap: 1.5rem;
-    border-left: 0 !important;
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
+    align-items: center;
+    justify-content: space-evenly;
+    font-size: .8125rem;
     text-transform: uppercase;
-  }
-  .links a {
     color: var(--ink);
-    text-decoration: none;
+    border: 0;
+    background: var(--code-bg);
   }
-  .links a:hover {
-    color: var(--accent);
+  @media (max-width: 44rem) {
+    .hero { grid-template-columns: 1fr; padding: 0 }
+    .name { padding-bottom: 0 }
+    .hero :global(svg) { width: min(75%, 19rem) }
+    .links { flex-basis: 100%; gap: .5rem }
   }
   /* Dashed wire between panels. */
   .connector {
