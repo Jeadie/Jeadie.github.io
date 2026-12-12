@@ -1,0 +1,338 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/instrument-sans';
+
+/*
+ * Colour fields. Each field is a bg/fg pair checked for WCAG AA
+ * (normal text, >= 4.5:1) in both themes.
+ */
+:root {
+  --bg: #f6f4ee;
+  --fg: #111114;
+  --muted: #55545c;
+  --rule: #dcd9cf;
+  --code-bg: #ece9e0;
+  --marker: #1f3cff;
+
+  --cobalt-bg: #1f3cff;
+  --cobalt-fg: #d4ff3a; /* 7.1:1 */
+  --lime-bg: #d4ff3a;
+  --lime-fg: #1f3cff; /* 7.1:1 */
+  --red-bg: #ff3b2a;
+  --red-fg: #111114; /* 5.3:1 */
+  --ink-bg: #111114;
+  --ink-fg: #d4ff3a; /* 16:1 */
+
+  --display: 'Anybody Variable', 'Arial Black', system-ui, sans-serif;
+  --sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --measure: 44rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  /* The surface a component sits on. Bands override these. */
+  --surface-bg: var(--bg);
+  --surface-fg: var(--fg);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e0e10;
+    --fg: #f1efe8;
+    --muted: #a3a1aa;
+    --rule: #2a2a30;
+    --code-bg: #1a1a1f;
+    --marker: #c6f03a;
+    --cobalt-bg: #1426b0;
+    --cobalt-fg: #c6f03a; /* 8.3:1 */
+    --lime-bg: #a9d21c;
+    --lime-fg: #0e0e10; /* 10.9:1 */
+    --red-bg: #b8221a;
+    --red-fg: #fbeee0; /* 5.5:1 */
+    --ink-bg: #18181d;
+    --ink-fg: #c6f03a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e0e10;
+  --fg: #f1efe8;
+  --muted: #a3a1aa;
+  --rule: #2a2a30;
+  --code-bg: #1a1a1f;
+  --marker: #c6f03a;
+  --cobalt-bg: #1426b0;
+  --cobalt-fg: #c6f03a;
+  --lime-bg: #a9d21c;
+  --lime-fg: #0e0e10;
+  --red-bg: #b8221a;
+  --red-fg: #fbeee0;
+  --ink-bg: #18181d;
+  --ink-fg: #c6f03a;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.0625rem/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.wide {
+  width: 100%;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Full-bleed colour bands. */
+.band {
+  background: var(--surface-bg);
+  color: var(--surface-fg);
+}
+.band--cobalt {
+  --surface-bg: var(--cobalt-bg);
+  --surface-fg: var(--cobalt-fg);
+}
+.band--lime {
+  --surface-bg: var(--lime-bg);
+  --surface-fg: var(--lime-fg);
+}
+.band--red {
+  --surface-bg: var(--red-bg);
+  --surface-fg: var(--red-fg);
+}
+.band--ink {
+  --surface-bg: var(--ink-bg);
+  --surface-fg: var(--ink-fg);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 4px;
+}
+
+::selection {
+  background: var(--lime-bg);
+  color: var(--lime-fg);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.display {
+  font-family: var(--display);
+  font-weight: 850;
+  font-stretch: 125%;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  font-family: var(--display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-stretch: 140%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Headings stretch from condensed to wide as they scroll into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stretch-in {
+      animation: stretch-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes stretch-in {
+  from {
+    font-stretch: 50%;
+    font-weight: 300;
+    opacity: 0.25;
+    transform: translateX(-4%);
+  }
+  to {
+    font-stretch: 125%;
+    font-weight: 850;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Markdown body: calm and readable. */
+.prose {
+  overflow-wrap: break-word;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--display);
+  line-height: 1.15;
+  margin: 2.2em 0 0.6em;
+}
+/* Notes use both `#` and `##` for sections, so style them alike. */
+.prose h1,
+.prose h2 {
+  font-weight: 800;
+  font-stretch: 115%;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.prose h1 {
+  font-size: 1.6rem;
+}
+.prose h2 {
+  font-size: 1.35rem;
+}
+.prose h1::before,
+.prose h2::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.45em;
+  vertical-align: 0.02em;
+  background: var(--marker);
+}
+.prose h1::before {
+  background: var(--red-bg);
+}
+.prose h3,
+.prose h4 {
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+}
+.prose h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.prose h4 {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table {
+  margin: 0 0 1.15em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose li {
+  margin: 0.3em 0;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose blockquote {
+  margin-left: 0;
+  padding: 0.6em 1em;
+  background: var(--lime-bg);
+  color: var(--lime-fg);
+}
+.prose blockquote a {
+  color: inherit;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+.prose hr {
+  border: 0;
+  height: 6px;
+  background: var(--red-bg);
+  margin: 2.5em 0;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.45em 0.8em 0.45em 0;
+  text-align: left;
+}
+.prose th {
+  font-family: var(--display);
+  font-stretch: 120%;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+.prose :not(pre) > code {
+  background: var(--code-bg);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+
+/* Shiki dual themes: light is inline, dark comes from CSS variables. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .astro-code,
+  :root:not([data-theme='light']) .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}

@@ -1,0 +1,143 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { formatDate, updatedOf } from '../../../lib/entries';
+
+const home = await getEntry('pages', 'index');
+if (!home) throw new Error('src/content/pages/index.md is missing');
+const { Content } = await render(home);
+const ideas = await getCollection('ideas');
+const rev = updatedOf(home);
+---
+
+<Base>
+  <section class="hero">
+    <div class="titleblock">
+      <div class="cell name">
+        <span class="k label">project</span>
+        <h1>Jack Eadie</h1>
+        <p class="lede">
+          Database engineer. I work on federated query, search, and distributed systems at{' '}
+          <a href="https://spice.ai">Spice AI</a>.
+        </p>
+      </div>
+      <div class="cell"><span class="k label">role</span><span class="v">Member of Technical Staff</span></div>
+      <div class="cell"><span class="k label">org</span><span class="v"><a href="https://spice.ai">Spice AI</a></span></div>
+      <div class="cell"><span class="k label">dwg no.</span><span class="v mono">JE-001</span></div>
+      <div class="cell"><span class="k label">rev</span><span class="v mono">{rev ? formatDate(rev) : '—'}</span></div>
+      <div class="cell links mono">
+        <a href="/cv">cv →</a>
+        <a href="https://github.com/jeadie">github →</a>
+        <a href="https://www.linkedin.com/in/jack-eadie">linkedin →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="connector" aria-hidden="true"></div>
+
+  <section class="panel">
+    <span class="tag label">fig. 01 · profile</span>
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+
+  <div class="connector" aria-hidden="true"></div>
+
+  <section class="panel">
+    <span class="tag label">fig. 02 · ideas</span>
+    <EntryList entries={ideas} base="/ideas" prefix="ID" />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 3.5rem;
+  }
+  .titleblock {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1.5px solid var(--ink);
+    background: var(--panel);
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    padding: 0.65rem 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .cell:nth-child(even) {
+    border-left: 1px solid var(--border);
+  }
+  .name {
+    grid-column: 1 / -1;
+    border-top: 0;
+    padding: 1.5rem 1.25rem 1.5rem;
+  }
+  .name:nth-child(even) {
+    border-left: 0;
+  }
+  .k {
+    font-size: 0.5625rem;
+  }
+  .name .k {
+    font-size: 0.6875rem;
+  }
+  h1 {
+    margin: 0.35rem 0 0;
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .lede {
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+  .v {
+    font-size: 0.875rem;
+  }
+  .v.mono {
+    font-size: 0.8125rem;
+    color: var(--ink);
+  }
+  .links {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-left: 0 !important;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .links a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--accent);
+  }
+  /* Dashed wire between panels. */
+  .connector {
+    position: relative;
+    height: 3rem;
+    margin-left: 2.25rem;
+    border-left: 1px dashed var(--ink);
+  }
+  .connector::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: -5px;
+    border: 5px solid transparent;
+    border-top-color: var(--ink);
+    border-bottom: 0;
+  }
+</style>

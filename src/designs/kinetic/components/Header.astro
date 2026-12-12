@@ -1,0 +1,112 @@
+---
+import { pagePath } from '../../../lib/designs.mjs';
+const links = [
+  { href: '/cv', label: 'CV' },
+  { href: '/ideas', label: 'Ideas' },
+];
+const path = pagePath(Astro.url.pathname);
+---
+
+<header class="site-header">
+  <div class="wide bar">
+    <a href="/" class="brand" aria-label="Home">Jack Eadie</a>
+    <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} class="pill" aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <button type="button" class="pill theme" id="theme-toggle" aria-label="Toggle colour theme">
+        <span aria-hidden="true">◑</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark =
+      root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    color: var(--fg);
+    border-bottom: 3px solid var(--fg);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 3.5rem;
+  }
+  .brand {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 900;
+    font-stretch: 150%;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.1rem;
+    padding: 0 0.95rem;
+    border: 2px solid var(--fg);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--display);
+    font-size: 0.78rem;
+    font-weight: 750;
+    font-stretch: 130%;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 120ms, color 120ms;
+  }
+  .pill:hover,
+  .pill[aria-current='page'] {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .theme {
+    width: 2.1rem;
+    padding: 0;
+    font-size: 1rem;
+  }
+  @media (max-width: 420px) {
+    .brand {
+      font-stretch: 115%;
+      font-size: 0.95rem;
+    }
+    .pill {
+      padding: 0 0.7rem;
+    }
+  }
+</style>

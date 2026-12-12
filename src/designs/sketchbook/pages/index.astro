@@ -1,0 +1,230 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+
+const home = await getEntry('pages', 'index');
+if (!home) throw new Error('src/content/pages/index.md is missing');
+const { Content } = await render(home);
+const ideas = await getCollection('ideas');
+---
+
+<Base>
+  <section class="hero">
+    <p class="role hand">Member of Technical Staff @ Spice AI</p>
+    <h1 class="name hand">
+      Jack Eadie
+      <svg class="underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 14 C40 6 70 20 104 12 S170 4 204 13 S262 20 296 8" />
+        <path d="M30 20 C90 15 160 19 240 16" class="second" />
+      </svg>
+    </h1>
+    <p class="lede">
+      Database engineer. I work on federated query, search, and distributed systems at{' '}
+      <a href="https://spice.ai" class="circled">Spice AI</a>.
+    </p>
+    <p class="links hand">
+      <a href="/cv">cv →</a>
+      <a href="https://github.com/jeadie">github →</a>
+      <a href="https://www.linkedin.com/in/jack-eadie">linkedin →</a>
+    </p>
+    <p class="aside hand" aria-hidden="true">
+      <svg viewBox="0 0 70 50">
+        <path d="M66 44 C46 46 24 36 14 10 M14 10 L11 20 M14 10 L23 14" />
+      </svg>
+      that's me
+    </p>
+  </section>
+
+  <section class="sheet taped">
+    <svg class="clip" viewBox="0 0 24 64" aria-hidden="true">
+      <path d="M8 10 V50 a6 6 0 0 0 12 0 V8 a4.5 4.5 0 0 0 -9 0 V46" />
+    </svg>
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+
+  <section class="ideas">
+    <h2 class="hand">
+      <span>Ideas</span>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C21 14 19 24 20 34 M20 34 L12 26 M20 34 L28 25" /></svg>
+    </h2>
+    <EntryList entries={ideas} base="/ideas" variant="cards" />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    padding: calc(var(--line) * 3) 0 calc(var(--line) * 2);
+  }
+  .role {
+    display: block;
+    width: fit-content;
+    margin: 0 0 0.5rem;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: var(--line);
+    color: var(--pen);
+    transform: rotate(-2deg);
+  }
+  .name {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    font-size: clamp(4rem, 15vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+  .underline {
+    position: absolute;
+    left: -2%;
+    bottom: -0.35em;
+    width: 104%;
+    height: 0.4em;
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .underline .second {
+    stroke-width: 2;
+    opacity: 0.7;
+  }
+  .lede {
+    max-width: 32rem;
+    margin: calc(var(--line) * 1.5) 0 var(--line);
+    font-size: 1.15rem;
+    line-height: var(--line);
+  }
+  /* A pen circle around a word. */
+  .circled {
+    position: relative;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .circled::after {
+    content: '';
+    position: absolute;
+    inset: -0.5em -0.6em -0.45em -0.55em;
+    background: var(--pen);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M14 34 C8 18 40 6 70 7 C100 8 116 18 112 34 C108 50 70 55 42 52 C16 49 4 38 12 24 C18 15 32 10 48 9' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M14 34 C8 18 40 6 70 7 C100 8 116 18 112 34 C108 50 70 55 42 52 C16 49 4 38 12 24 C18 15 32 10 48 9' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: var(--line);
+  }
+  .links a {
+    text-decoration: none;
+    color: var(--fg);
+  }
+  .links a:hover {
+    color: var(--pen);
+  }
+  .aside {
+    display: none;
+  }
+  @media (min-width: 46rem) {
+    .aside {
+      display: block;
+      position: absolute;
+      top: calc(var(--line) * 7.6);
+      right: 1rem;
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--pen);
+      transform: rotate(-6deg);
+    }
+    .aside svg {
+      position: absolute;
+      right: 100%;
+      bottom: 0.9rem;
+      width: 4rem;
+      height: 3rem;
+      fill: none;
+      stroke: var(--pen);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  /* Now / Past on a loose sheet, clipped and taped to the page. */
+  .sheet {
+    --tape-tilt: 2deg;
+    position: relative;
+    margin: var(--line) 0 0;
+    padding: calc(var(--line) * 1.25) clamp(1rem, 4vw, 2rem) calc(var(--line) * 0.25);
+    background-color: var(--card);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--line) - 1px),
+      var(--rule) calc(var(--line) - 1px),
+      var(--rule) var(--line)
+    );
+    background-position: 0 calc(var(--line) * 1.25 + var(--line-offset));
+    box-shadow:
+      0 1px 0 var(--rule),
+      0 18px 30px -20px var(--shadow);
+    transform: rotate(-0.5deg);
+  }
+  .sheet .prose :global(h2) {
+    margin-top: var(--line);
+  }
+  .sheet .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .clip {
+    position: absolute;
+    top: -1.5rem;
+    right: 1.75rem;
+    width: 1.3rem;
+    height: 3.5rem;
+    fill: none;
+    stroke: var(--faint);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    transform: rotate(9deg);
+    z-index: 3;
+  }
+
+  .ideas {
+    margin-top: calc(var(--line) * 3);
+  }
+  .ideas h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0 0 calc(var(--line) * 1.5);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: calc(var(--line) * 2);
+  }
+  .ideas h2 span {
+    padding: 0 0.3em;
+    background: linear-gradient(176deg, transparent 38%, var(--hl-pink) 40%, var(--hl-pink) 88%, transparent 90%);
+    border-radius: 0.6em 0.2em 0.5em 0.25em;
+  }
+  .ideas h2 svg {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

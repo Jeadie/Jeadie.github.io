@@ -1,0 +1,389 @@
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
+@import '@fontsource-variable/caveat';
+@import '@fontsource-variable/jetbrains-mono';
+
+/*
+ * Sketchbook: an engineer's lined notebook. Body text sits on the ruled
+ * lines, so vertical spacing in long-form content is kept to multiples of
+ * --line. Handwriting (Caveat) is for headings and annotations only.
+ */
+:root {
+  --line: 1.75rem;
+  /* Moves the rules down onto the text baseline. */
+  --line-offset: -0.3rem;
+  --measure: 44rem;
+
+  --paper: #fbf6e8;
+  --card: #fffdf5;
+  --fg: #24272c;
+  --muted: #5d6068;
+  --faint: #8d8f94;
+  --rule: rgb(84 132 196 / 0.24);
+  --margin: rgb(222 92 84 / 0.55);
+  --pen: #2950c2;
+  --pen-soft: rgb(41 80 194 / 0.12);
+  --hl-yellow: rgb(255 226 64 / 0.62);
+  --hl-green: rgb(126 226 146 / 0.55);
+  --hl-pink: rgb(255 140 196 / 0.5);
+  --tape: rgb(236 214 150 / 0.72);
+  --shadow: rgb(70 50 20 / 0.28);
+  --grain-opacity: 0.035;
+  --code-bg: rgb(36 39 44 / 0.05);
+
+  --hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
+  --sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+
+/* Dark: a chalkboard notebook. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #1f2b2b;
+    --card: #283736;
+    --fg: #e6ebe7;
+    --muted: #a9b4b0;
+    --faint: #75827e;
+    --rule: rgb(230 240 235 / 0.08);
+    --margin: rgb(255 120 120 / 0.38);
+    --pen: #f4e27c;
+    --pen-soft: rgb(244 226 124 / 0.12);
+    --hl-yellow: rgb(255 238 0 / 0.38);
+    --hl-green: rgb(0 255 150 / 0.3);
+    --hl-pink: rgb(255 50 175 / 0.42);
+    --tape: rgb(255 255 255 / 0.13);
+    --shadow: rgb(0 0 0 / 0.5);
+    --grain-opacity: 0.07;
+    --code-bg: rgb(255 255 255 / 0.06);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #1f2b2b;
+  --card: #283736;
+  --fg: #e6ebe7;
+  --muted: #a9b4b0;
+  --faint: #75827e;
+  --rule: rgb(230 240 235 / 0.08);
+  --margin: rgb(255 120 120 / 0.38);
+  --pen: #f4e27c;
+  --pen-soft: rgb(244 226 124 / 0.12);
+  --hl-yellow: rgb(255 238 0 / 0.38);
+  --hl-green: rgb(0 255 150 / 0.3);
+  --hl-pink: rgb(255 50 175 / 0.42);
+  --tape: rgb(255 255 255 / 0.13);
+  --shadow: rgb(0 0 0 / 0.5);
+  --grain-opacity: 0.07;
+  --code-bg: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+  background: var(--paper);
+}
+
+body {
+  /* The red margin sits just left of the text column. */
+  --margin-x: max(0.85rem, calc(50% - var(--measure) / 2 - 1.6rem));
+  margin: 0;
+  min-height: 100vh;
+  color: var(--fg);
+  font: 400 1.0625rem / var(--line) var(--sans);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent var(--margin-x),
+      var(--margin) var(--margin-x),
+      var(--margin) calc(var(--margin-x) + 1.5px),
+      transparent calc(var(--margin-x) + 1.5px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--line) - 1px),
+      var(--rule) calc(var(--line) - 1px),
+      var(--rule) var(--line)
+    );
+  background-position:
+    0 0,
+    0 var(--line-offset);
+  overflow-x: clip;
+}
+
+/* Paper fibres or chalk dust. Not a pattern, just noise. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--measure) + 2rem);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+@media (max-width: 52rem) {
+  .container {
+    padding-left: 1.75rem;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: underline wavy var(--pen);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  text-decoration-skip-ink: none;
+}
+a:hover {
+  background: var(--hl-yellow);
+  border-radius: 0.3em 0.15em 0.35em 0.2em;
+}
+
+::selection {
+  background: var(--hl-yellow);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px dashed var(--pen);
+  outline-offset: 3px;
+}
+
+.hand {
+  font-family: var(--hand);
+}
+
+/* Doodles drawn with CSS masks so they follow the theme colour. */
+.squiggle {
+  display: block;
+  height: var(--line);
+  background: var(--pen);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28'%3E%3Cpath d='M0 15 Q7 8 14 15 T28 15 T42 15 T56 15' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x left center / 2.8rem 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28'%3E%3Cpath d='M0 15 Q7 8 14 15 T28 15 T42 15 T56 15' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x left center / 2.8rem 100%;
+}
+
+/* A piece of tape holding a card to the page. */
+.taped {
+  position: relative;
+}
+.taped::before {
+  content: '';
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 5.5rem;
+  height: 1.5rem;
+  transform: translateX(-50%) rotate(var(--tape-tilt, -3deg));
+  background: var(--tape);
+  clip-path: polygon(
+    0 8%, 4% 0, 8% 10%, 12% 2%, 88% 2%, 92% 10%, 96% 0, 100% 8%,
+    100% 92%, 96% 100%, 92% 90%, 88% 98%, 12% 98%, 8% 90%, 4% 100%, 0 92%
+  );
+  z-index: 2;
+}
+
+/* Markdown body. Margins are whole lines so text stays on the rules. */
+.prose {
+  overflow-wrap: break-word;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table,
+.prose .katex-display {
+  margin: 0 0 var(--line);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li,
+.prose li > p {
+  margin: 0;
+}
+.prose li ul,
+.prose li ol {
+  margin: 0;
+}
+.prose ul > li {
+  list-style: none;
+  position: relative;
+}
+.prose ul > li::before {
+  content: '–';
+  position: absolute;
+  left: -1.1em;
+  color: var(--pen);
+  font-family: var(--hand);
+  font-size: 1.3em;
+  font-weight: 600;
+}
+.prose ol > li::marker {
+  color: var(--pen);
+  font-family: var(--hand);
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+/* Handwritten headings on a highlighter stroke. */
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-family: var(--hand);
+  font-weight: 650;
+  line-height: var(--line);
+  letter-spacing: 0;
+}
+.prose h1,
+.prose h2 {
+  display: table;
+  margin: calc(var(--line) * 2) 0 var(--line);
+  padding: 0 0.35em;
+  margin-left: -0.35em;
+  background: linear-gradient(
+    176deg,
+    transparent 38%,
+    var(--hl, var(--hl-yellow)) 40%,
+    var(--hl, var(--hl-yellow)) 88%,
+    transparent 90%
+  );
+  border-radius: 0.6em 0.2em 0.5em 0.25em;
+}
+.prose h1 {
+  font-size: 2.5rem;
+}
+.prose h2 {
+  font-size: 2.1rem;
+}
+.prose h2:nth-of-type(3n + 2) {
+  --hl: var(--hl-green);
+}
+.prose h2:nth-of-type(3n) {
+  --hl: var(--hl-pink);
+}
+.prose h3 {
+  font-size: 1.65rem;
+  color: var(--pen);
+  margin: var(--line) 0 0;
+}
+.prose h4,
+.prose h5 {
+  font-size: 1em;
+  font-weight: 700;
+  line-height: var(--line);
+  margin: var(--line) 0 0;
+}
+.prose strong {
+  font-weight: 700;
+}
+.prose em {
+  font-style: italic;
+}
+.prose blockquote {
+  padding-left: 1rem;
+  border-left: 3px solid var(--hl-pink);
+  color: var(--muted);
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--line) auto;
+  padding: 0.5rem;
+  background: var(--card);
+  box-shadow: 0 10px 24px -14px var(--shadow);
+  transform: rotate(-0.6deg);
+}
+.prose hr {
+  border: 0;
+  margin: var(--line) 0;
+  height: var(--line);
+  background: var(--faint);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28'%3E%3Cpath d='M0 15 Q7 8 14 15 T28 15 T42 15 T56 15' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x left center / 2.8rem 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 28'%3E%3Cpath d='M0 15 Q7 8 14 15 T28 15 T42 15 T56 15' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x left center / 2.8rem 100%;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  background: var(--card);
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--rule);
+  padding: 0 0.7em;
+  text-align: left;
+}
+.prose th {
+  font-weight: 700;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+.prose :not(pre) > code {
+  background: var(--code-bg);
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  box-shadow: 0 10px 24px -16px var(--shadow);
+}
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Shiki dual themes: light is inline, dark comes from CSS variables. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .astro-code,
+  :root:not([data-theme='light']) .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

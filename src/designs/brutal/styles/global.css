@@ -1,0 +1,355 @@
+@import '@fontsource/archivo-black';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+
+:root {
+  --page: #fff8e1;
+  --card: #ffffff;
+  --fg: #111111;
+  --muted: #4a4a4a;
+  --ink: #111111;
+  --on-fill: #111111;
+  --yellow: #ffe14d;
+  --mint: #7ee8b4;
+  --lilac: #c4b0ff;
+  --coral: #ff8a70;
+  --sky: #8fd3ff;
+  --tone-yellow: #ffe878;
+  --tone-mint: #a8f0cb;
+  --tone-lilac: #d6c8ff;
+  --tone-coral: #ffb3a1;
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --border: 3px solid var(--ink);
+  --display: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
+  --sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, Menlo, monospace;
+  --measure: 46rem;
+  --wide: 64rem;
+  --radius: 14px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --page: #1b1b1f;
+    --card: #26262c;
+    --fg: #f4f1e8;
+    --muted: #b9b6ad;
+    --ink: #f4f1e8;
+    --on-fill: #141414;
+    --yellow: #e8cd45;
+    --mint: #5fd29c;
+    --lilac: #a690f2;
+    --coral: #f0785e;
+    --sky: #6dbbe8;
+    --tone-yellow: #2c2818;
+    --tone-mint: #182b22;
+    --tone-lilac: #241f38;
+    --tone-coral: #33201b;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --page: #1b1b1f;
+  --card: #26262c;
+  --fg: #f4f1e8;
+  --muted: #b9b6ad;
+  --ink: #f4f1e8;
+  --on-fill: #141414;
+  --yellow: #e8cd45;
+  --mint: #5fd29c;
+  --lilac: #a690f2;
+  --coral: #f0785e;
+  --sky: #6dbbe8;
+  --tone-yellow: #2c2818;
+  --tone-mint: #182b22;
+  --tone-lilac: #241f38;
+  --tone-coral: #33201b;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--fg);
+  font: 400 1.0625rem/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body.tone-yellow {
+  --page: var(--tone-yellow);
+}
+body.tone-mint {
+  --page: var(--tone-mint);
+}
+body.tone-lilac {
+  --page: var(--tone-lilac);
+}
+body.tone-coral {
+  --page: var(--tone-coral);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--measure) + 2rem);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+.container.wide {
+  max-width: calc(var(--wide) + 2rem);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+::selection {
+  background: var(--yellow);
+  color: #111;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Bordered, shadowed block: the basic unit of the design. */
+.card {
+  background: var(--card);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Physical button or tag that presses down on click. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.9em;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: var(--shadow-sm);
+  font: 700 0.875rem/1.3 var(--sans);
+  text-decoration: none;
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease;
+}
+a.pill:hover,
+button.pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--yellow);
+  color: var(--on-fill);
+}
+a.pill:active,
+button.pill:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.pill.fill-yellow,
+.pill.fill-mint,
+.pill.fill-lilac,
+.pill.fill-coral {
+  color: var(--on-fill);
+}
+.fill-yellow {
+  background: var(--yellow);
+}
+.fill-mint {
+  background: var(--mint);
+}
+.fill-lilac {
+  background: var(--lilac);
+}
+.fill-coral {
+  background: var(--coral);
+}
+.fill-sky {
+  background: var(--sky);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+/* Markdown body */
+.prose {
+  overflow-wrap: break-word;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  line-height: 1.2;
+  margin: 2em 0 0.6em;
+}
+.prose h1,
+.prose h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.prose h1 {
+  font-size: 1.6rem;
+}
+.prose h2 {
+  font-size: 1.35rem;
+}
+/* Sticker-style highlight under section headings. */
+.prose h2::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 6px;
+  margin-top: 0.45rem;
+  border-radius: 3px;
+  background: var(--coral);
+}
+.prose h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.prose h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table {
+  margin: 0 0 1.1em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li {
+  margin: 0.3em 0;
+}
+.prose li::marker {
+  color: var(--fg);
+  font-weight: 700;
+}
+.prose a {
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 3px;
+  transition: background 100ms;
+}
+.prose a:hover {
+  background: var(--yellow);
+  color: var(--on-fill);
+  text-decoration-color: var(--on-fill);
+}
+.prose blockquote {
+  margin-left: 0;
+  padding: 0.8em 1em;
+  border: var(--border);
+  border-radius: 10px;
+  background: var(--tone-lilac);
+  box-shadow: var(--shadow-sm);
+}
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.prose hr {
+  border: 0;
+  border-top: var(--border);
+  margin: 2.5em 0;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.prose th,
+.prose td {
+  border: 2px solid var(--ink);
+  padding: 0.4em 0.7em;
+  text-align: left;
+}
+.prose th {
+  background: var(--yellow);
+  color: var(--on-fill);
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+.prose :not(pre) > code {
+  background: var(--tone-yellow);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.05em 0.35em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+
+/* Shiki dual themes: light is inline, dark comes from CSS variables. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .astro-code,
+  :root:not([data-theme='light']) .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

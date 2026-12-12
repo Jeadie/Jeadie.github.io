@@ -1,0 +1,124 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, titleOf, updatedOf } from '../../../lib/entries';
+
+interface Props {
+  entries: CollectionEntry<'note' | 'ideas' | 'blog'>[];
+  base: string;
+  /** Short node prefix, e.g. "ID" gives ID-01, ID-02. */
+  prefix?: string;
+}
+
+const { entries, base, prefix = 'N' } = Astro.props;
+const rows = entries
+  .map((e) => ({ id: e.id, title: titleOf(e), summary: e.data.summary, updated: updatedOf(e) }))
+  .sort((a, b) => (b.updated?.getTime() ?? 0) - (a.updated?.getTime() ?? 0));
+---
+
+<!-- Rows are nodes on a dashed bus line, like a topology diagram. -->
+<ul class="nodes">
+  {
+    rows.map((r, i) => (
+      <li>
+        <a href={`${base}/${r.id}`}>
+          <span class="node" aria-hidden="true" />
+          <span class="nid mono">
+            {prefix}-{String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="title">{r.title}</span>
+          {r.updated && (
+            <time class="mono" datetime={r.updated.toISOString()}>
+              rev {formatDate(r.updated)}
+            </time>
+          )}
+        </a>
+        {r.summary && <p class="summary">{r.summary}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .nodes {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .nodes::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.4rem;
+    border-left: 1px dashed var(--ink);
+    opacity: 0.6;
+  }
+  li {
+    position: relative;
+  }
+  a {
+    display: grid;
+    grid-template-columns: 0.8rem auto 1fr auto;
+    align-items: baseline;
+    column-gap: 0.9rem;
+    padding: 0.7rem 0;
+    text-decoration: none;
+  }
+  .node {
+    position: relative;
+    z-index: 1;
+    width: 0.8rem;
+    height: 0.8rem;
+    align-self: center;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: var(--panel);
+  }
+  a:hover .node {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .nid {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .title {
+    font-weight: 500;
+  }
+  a:hover .title {
+    color: var(--accent);
+  }
+  time {
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+  .summary {
+    margin: -0.4rem 0 0.7rem calc(0.8rem + 0.9rem);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  @media (max-width: 560px) {
+    a {
+      grid-template-columns: 0.8rem 1fr;
+      row-gap: 0.15rem;
+    }
+    .nid {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .node {
+      grid-row: 1 / span 3;
+      align-self: start;
+      margin-top: 0.3rem;
+    }
+    .title,
+    time {
+      grid-column: 2;
+    }
+  }
+</style>

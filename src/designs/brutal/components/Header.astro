@@ -1,0 +1,126 @@
+---
+import { pagePath } from '../../../lib/designs.mjs';
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
+const links = [
+  { href: '/cv', label: 'CV', fill: 'fill-mint' },
+  { href: '/ideas', label: 'Ideas', fill: 'fill-lilac' },
+];
+const path = pagePath(Astro.url.pathname);
+---
+
+<header class:list={['container', { wide }]}>
+  <div class="bar card">
+    <a href="/" class="brand" aria-label="Home">
+      <span class="badge fill-yellow" aria-hidden="true">JE</span>
+      <span class="name">Jack Eadie</span>
+    </a>
+    <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class:list={['pill', { [l.fill]: path.startsWith(l.href) }]}
+            aria-current={path.startsWith(l.href) ? 'page' : undefined}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+      <button type="button" class="pill theme" id="theme-toggle" aria-label="Toggle colour theme">
+        <span aria-hidden="true" class="sun">☀</span><span aria-hidden="true" class="moon">☾</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark =
+      root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 10;
+    margin-top: 0.75rem;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.6rem 0.55rem 0.6rem;
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: var(--border);
+    border-radius: 50%;
+    color: var(--on-fill);
+    font: 400 0.8rem/1 var(--display);
+    transition: transform 160ms ease;
+  }
+  .brand:hover .badge {
+    transform: rotate(-12deg);
+  }
+  .name {
+    font: 400 1.05rem/1 var(--display);
+    white-space: nowrap;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .theme {
+    padding: 0.3em 0.65em;
+    cursor: pointer;
+  }
+  .moon {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .sun {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .moon {
+      display: inline;
+    }
+  }
+  :global(:root[data-theme='dark']) .sun {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .moon {
+    display: inline;
+  }
+  @media (max-width: 420px) {
+    .name {
+      display: none;
+    }
+  }
+</style>

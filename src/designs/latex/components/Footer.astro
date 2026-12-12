@@ -1,0 +1,26 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="container">
+    <p>
+      © {year} Jack Eadie · <a href="https://github.com/jeadie">github</a>{' · '}
+      <a href="https://www.linkedin.com/in/jack-eadie">linkedin</a>{' · '}
+      <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">top</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    margin-top: 5rem;
+    padding-bottom: 2.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--grey);
+  }
+  p {
+    margin: 0;
+  }
+</style>

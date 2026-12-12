@@ -1,0 +1,134 @@
+---
+import { pagePath } from '../../../lib/designs.mjs';
+const links = [
+  { href: '/cv', label: 'cv' },
+  { href: '/ideas', label: 'ideas' },
+];
+const path = pagePath(Astro.url.pathname);
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand hand" aria-label="Home">Jack Eadie</a>
+    <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} class="hand" aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <button type="button" class="theme hand" id="theme-toggle" aria-label="Toggle colour theme">
+        <span id="theme-label">chalkboard</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const label = document.getElementById('theme-label');
+  const isDark = () =>
+    root.dataset.theme === 'dark' ||
+    (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  // The button names the theme it switches to.
+  const sync = () => {
+    if (label) label.textContent = isDark() ? 'paper' : 'chalkboard';
+  };
+  sync();
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    sync();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--rule), 0 6px 14px -12px var(--shadow);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: calc(var(--line) * 2);
+  }
+  .brand {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .brand:hover {
+    background: none;
+    color: var(--pen);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+  nav a {
+    position: relative;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav a:hover {
+    background: none;
+    color: var(--pen);
+  }
+  nav a[aria-current='page'] {
+    color: var(--fg);
+  }
+  /* Circle the current page, as if by pen. */
+  nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    inset: -0.45em -0.55em -0.4em;
+    background: var(--pen);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M14 34 C8 18 40 6 70 7 C100 8 116 18 112 34 C108 50 70 55 42 52 C16 49 4 38 12 24 C18 15 32 10 48 9' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' preserveAspectRatio='none'%3E%3Cpath d='M14 34 C8 18 40 6 70 7 C100 8 116 18 112 34 C108 50 70 55 42 52 C16 49 4 38 12 24 C18 15 32 10 48 9' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .theme {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--fg);
+    background: var(--hl-yellow);
+    border: 0;
+    padding: 0.3rem 0.55rem 0.35rem;
+    border-radius: 0.5em 0.2em 0.45em 0.25em;
+    transform: rotate(2deg);
+    cursor: pointer;
+    transition: transform 150ms;
+  }
+  .theme:hover {
+    transform: rotate(-1deg) scale(1.04);
+  }
+  @media (max-width: 30rem) {
+    nav {
+      gap: 0.8rem;
+    }
+    .brand {
+      font-size: 1.6rem;
+    }
+    nav a {
+      font-size: 1.35rem;
+    }
+  }
+</style>

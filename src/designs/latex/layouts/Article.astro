@@ -1,0 +1,73 @@
+---
+import Base from './Base.astro';
+import Stamp from '../components/Stamp.astro';
+
+interface Props {
+  title: string;
+  /** Path segments, e.g. ['note', 'hnsw']. Used for the margin stamp. */
+  crumbs: string[];
+  updated?: Date;
+  minutes?: number;
+  description?: string;
+  /** Set link lists as a numbered bibliography. */
+  references?: boolean;
+}
+
+const { title, crumbs, updated, minutes, description, references = crumbs.length === 1 && ['note', 'blog'].includes(crumbs[0]) } = Astro.props;
+// \today, as LaTeX prints it.
+const today = updated?.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title={title} description={description}>
+  <Stamp path={'/' + crumbs.join('/')} kind={crumbs[0]} date={updated} />
+  <article>
+    <header class="maketitle">
+      <h1>{title}</h1>
+      <p class="author">Jack Eadie</p>
+      <p class="affil">Spice AI</p>
+      {
+        today && (
+          <p class="date">
+            <time datetime={updated!.toISOString()}>{today}</time>
+          </p>
+        )
+      }
+    </header>
+    {
+      description && (
+        <section class="abstract">
+          <h2>Abstract</h2>
+          <p>{description}</p>
+        </section>
+      )
+    }
+    {minutes && <p class="readtime">{minutes} min read</p>}
+    <div class:list={['prose', { references }]}>
+      <slot />
+    </div>
+    <p class="qed" aria-hidden="true">□</p>
+  </article>
+</Base>
+
+<style>
+  article {
+    padding-bottom: 1rem;
+  }
+  .readtime {
+    margin: 0 0 1.75rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--grey);
+  }
+  .maketitle + .readtime {
+    margin-top: -0.25rem;
+  }
+  .maketitle:has(+ .readtime),
+  .maketitle:has(+ .abstract) {
+    padding-bottom: 0.75rem;
+  }
+  .maketitle:not(:has(+ .readtime)):not(:has(+ .abstract)) {
+    margin-bottom: 1.5rem;
+  }
+</style>

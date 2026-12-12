@@ -1,0 +1,54 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="band band--ink site-footer">
+  <div class="wide row">
+    <a href="#top" class="big" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">
+      Back to top ↑
+    </a>
+    <div class="meta">
+      <a href="https://github.com/jeadie">GitHub</a>
+      <a href="https://www.linkedin.com/in/jack-eadie">LinkedIn</a>
+      <span>© {year} Jack Eadie</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 0;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  .big {
+    font-family: var(--display);
+    font-size: clamp(1.75rem, 6vw, 3.5rem);
+    font-weight: 900;
+    font-stretch: 140%;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .big:hover {
+    text-decoration: underline;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    font-family: var(--display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-stretch: 130%;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, titleOf, updatedOf } from '../../../lib/entries';
+
+interface Props {
+  entries: CollectionEntry<'note' | 'ideas' | 'blog'>[];
+  base: string;
+}
+
+const { entries, base } = Astro.props;
+const fills = ['fill-coral', 'fill-mint', 'fill-lilac', 'fill-yellow', 'fill-sky'];
+const rows = entries
+  .map((e) => ({
+    id: e.id,
+    title: titleOf(e),
+    summary: e.data.summary,
+    updated: updatedOf(e),
+    minutes: Math.max(1, Math.round((e.body?.split(/\s+/).length ?? 0) / 230)),
+  }))
+  .sort((a, b) => (b.updated?.getTime() ?? 0) - (a.updated?.getTime() ?? 0));
+---
+
+<ul class="grid">
+  {
+    rows.map((r, i) => (
+      <li>
+        <a href={`${base}/${r.id}`} class:list={['tile', fills[i % fills.length], i % 2 ? 'tilt-r' : 'tilt-l']}>
+          <span class="no mono">#{String(i + 1).padStart(2, '0')}</span>
+          <span class="title">{r.title}</span>
+          {r.summary && <span class="summary">{r.summary}</span>}
+          <span class="meta">
+            {r.updated && (
+              <time class="tag mono" datetime={r.updated.toISOString()}>
+                {formatDate(r.updated)}
+              </time>
+            )}
+            <span class="tag mono">{r.minutes} min</span>
+            <span class="go" aria-hidden="true">
+              →
+            </span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.1rem 1.2rem 1rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--on-fill);
+    text-decoration: none;
+    transition:
+      transform 140ms ease,
+      box-shadow 140ms ease;
+  }
+  .tile:hover {
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+  .tilt-l:hover {
+    transform: translate(-3px, -3px) rotate(-1.2deg);
+  }
+  .tilt-r:hover {
+    transform: translate(-3px, -3px) rotate(1.2deg);
+  }
+  .tile:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .no {
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .title {
+    font: 400 1.2rem/1.25 var(--display);
+  }
+  .summary {
+    font-size: 0.95rem;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.4rem;
+  }
+  .tag {
+    padding: 0.1em 0.55em;
+    border: 2px solid #111;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font-size: 0.72rem;
+  }
+  .go {
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid #111;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-weight: 700;
+    transition: transform 140ms ease;
+  }
+  .tile:hover .go {
+    transform: translateX(3px);
+  }
+</style>

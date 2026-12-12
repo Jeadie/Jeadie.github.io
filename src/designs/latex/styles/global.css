@@ -1,0 +1,470 @@
+@import '@fontsource/cmu-serif/500.css';
+@import '@fontsource/cmu-serif/500-italic.css';
+@import '@fontsource/cmu-serif/700.css';
+@import '@fontsource/cmu-serif/700-italic.css';
+@import '@fontsource/cmu-typewriter-text/500.css';
+
+/* A LaTeX `article`: white page, black ink, hyperref link colours. */
+:root {
+  --page: #ffffff;
+  --ink: #000000;
+  --grey: #5c5c5c;
+  --faint: #a3a3a3;
+  --rule: #000000;
+  --hairline: #d4d4d4;
+  --link: #1d39b5; /* urlcolor */
+  --xref: #b3001b; /* linkcolor: links inside the site */
+  --box-url: #00c8ff; /* hyperref's default cyan box */
+  --box-xref: #ff0000; /* hyperref's default red box */
+  --serif: 'CMU Serif', 'Latin Modern Roman', 'Computer Modern Serif', Georgia, serif;
+  --tt: 'CMU Typewriter Text', 'Latin Modern Mono', ui-monospace, monospace;
+  --measure: 36rem;
+  color-scheme: light;
+}
+
+/* Dark: an inverted PDF reader, grey page and light ink. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --page: #232323;
+    --ink: #dedede;
+    --grey: #a2a2a2;
+    --faint: #6e6e6e;
+    --rule: #bdbdbd;
+    --hairline: #3d3d3d;
+    --link: #8fb0ff;
+    --xref: #ff8f8f;
+    --box-url: #3fb8d8;
+    --box-xref: #e05050;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --page: #232323;
+  --ink: #dedede;
+  --grey: #a2a2a2;
+  --faint: #6e6e6e;
+  --rule: #bdbdbd;
+  --hairline: #3d3d3d;
+  --link: #8fb0ff;
+  --xref: #ff8f8f;
+  --box-url: #3fb8d8;
+  --box-xref: #e05050;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 500 1.1875rem/1.5 var(--serif);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--measure) + 2rem);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+/* Links without a scheme stay inside the site. */
+a:not([href*=':']) {
+  color: var(--xref);
+}
+/* hyperref's boxed links, shown on hover only. */
+a:hover {
+  outline: 1px solid var(--box-url);
+  outline-offset: 1px;
+}
+a:not([href*=':']):hover {
+  outline-color: var(--box-xref);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--link) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--box-url);
+  outline-offset: 2px;
+}
+
+.sc {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.tt {
+  font-family: var(--tt);
+}
+
+/* Title block, as \maketitle sets it. */
+.maketitle {
+  text-align: center;
+  padding: 3.5rem 0 1.25rem;
+}
+.maketitle h1 {
+  margin: 0;
+  font-size: 1.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.maketitle .author {
+  margin: 1.4rem 0 0;
+  font-size: 1.15rem;
+}
+.maketitle .affil {
+  margin: 0.15rem 0 0;
+  font-size: 0.98rem;
+}
+.maketitle .contact {
+  margin: 0.15rem 0 0;
+  font: 0.86rem/1.5 var(--tt);
+}
+.maketitle .date {
+  margin: 1.1rem 0 0;
+  font-size: 1.05rem;
+}
+
+/* \begin{abstract} */
+.abstract {
+  margin: 1.5rem auto 2rem;
+  max-width: 30rem;
+  font-size: 0.96rem;
+  text-align: justify;
+  hyphens: auto;
+}
+.abstract h2 {
+  margin: 0 0 0.35rem;
+  text-align: center;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+.abstract p {
+  margin: 0;
+  text-indent: 1.5em;
+}
+
+/* \qed: the end of the article. */
+.qed {
+  margin: 0.25rem 0 0;
+  text-align: right;
+}
+
+/* Markdown body */
+.prose {
+  overflow-wrap: break-word;
+  text-align: justify;
+  hyphens: auto;
+  counter-reset: sec sub subsub;
+}
+.prose p {
+  margin: 0;
+  text-indent: 1.5em;
+}
+/* LaTeX does not indent the first paragraph after a heading or a block. */
+.prose > p:first-child,
+.prose :is(h1, h2, h3, h4, ul, ol, pre, blockquote, table, hr, .katex-display, p:has(> img)) + p,
+.prose li > p,
+.prose blockquote p {
+  text-indent: 0;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  text-align: left;
+  hyphens: manual;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.prose h1::before,
+.prose h2::before,
+.prose h3::before,
+.prose h4::before {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-right: 0.9em;
+  font-variant: normal;
+  letter-spacing: 0;
+}
+
+/* Notes use `##` for sections. Some also use `#`, then `#` is the section. */
+.prose h2 {
+  counter-increment: sec;
+  counter-reset: sub subsub;
+  margin: 2rem 0 0.75rem;
+  font-size: 1.38rem;
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+.prose h2::before {
+  content: counter(sec);
+  font-weight: 700;
+}
+.prose h3 {
+  counter-increment: sub;
+  counter-reset: subsub;
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+.prose h3::before {
+  content: counter(sec) '.' counter(sub);
+}
+.prose h4 {
+  counter-increment: subsub;
+  margin: 1.3rem 0 0.4rem;
+  font-size: 1rem;
+}
+.prose h4::before {
+  content: counter(sec) '.' counter(sub) '.' counter(subsub);
+}
+
+.prose:has(> h1) h1 {
+  counter-increment: sec;
+  counter-reset: sub subsub;
+  margin: 2rem 0 0.75rem;
+  font-size: 1.38rem;
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+.prose:has(> h1) h1::before {
+  content: counter(sec);
+  font-weight: 700;
+}
+.prose:has(> h1) h2 {
+  counter-increment: sub;
+  counter-reset: subsub;
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant: normal;
+  letter-spacing: 0;
+}
+.prose:has(> h1) h2::before {
+  content: counter(sec) '.' counter(sub);
+}
+.prose:has(> h1) h3 {
+  counter-increment: subsub;
+  font-size: 1rem;
+}
+.prose:has(> h1) h3::before {
+  content: counter(sec) '.' counter(sub) '.' counter(subsub);
+}
+.prose:has(> h1) h4::before {
+  content: none;
+}
+.prose:has(> h1) h4 {
+  font-style: italic;
+}
+
+/* Pages that only use `###` (e.g. the notes index): `###` is the section. */
+.prose:not(:has(> h1)):not(:has(> h2)) h3::before {
+  content: counter(sub);
+}
+
+/* itemize / enumerate */
+.prose ul,
+.prose ol {
+  margin: 0.6rem 0;
+  padding-left: 1.6em;
+}
+.prose li > p {
+  margin: 0;
+}
+.prose li {
+  position: relative;
+  margin: 0.2rem 0;
+  padding-left: 0.2em;
+  /* Short list lines justify badly. */
+  text-align: left;
+}
+.prose ul {
+  list-style: none;
+}
+.prose ul > li::before {
+  content: '•';
+  position: absolute;
+  left: -1.3em;
+  width: 1.1em;
+  text-align: right;
+}
+.prose ul ul > li::before {
+  content: '–';
+}
+.prose ul ul ul > li::before {
+  content: '∗';
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose ol ol {
+  list-style: lower-alpha;
+}
+.prose ol ol ol {
+  list-style: lower-roman;
+}
+
+/* \begin{quote} */
+.prose blockquote {
+  margin: 0.8rem 2em;
+  font-size: 0.96rem;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+}
+.prose hr {
+  border: 0;
+  border-top: 0.5px solid var(--rule);
+  margin: 1.5rem 0;
+}
+
+/* booktabs: rules above, below and under the header; no vertical rules. */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  margin: 1rem auto;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+  font-size: 0.95rem;
+  text-align: left;
+  hyphens: manual;
+}
+.prose th,
+.prose td {
+  padding: 0.25em 0.8em;
+  vertical-align: top;
+}
+.prose thead th {
+  border-bottom: 0.8px solid var(--rule);
+  font-weight: 700;
+}
+
+/* verbatim and \texttt */
+.prose code {
+  font-family: var(--tt);
+  font-size: 0.9em;
+  hyphens: manual;
+}
+.prose pre {
+  overflow-x: auto;
+  margin: 1rem 0;
+  padding: 0.6rem 0;
+  border-top: 0.5px solid var(--rule);
+  border-bottom: 0.5px solid var(--rule);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.prose .astro-code,
+.prose .astro-code span {
+  background-color: transparent !important;
+}
+
+.prose .katex {
+  font-size: 1.05em;
+}
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.9rem 0;
+  padding: 0.2em 0;
+}
+
+/* GFM footnotes as \footnote: a short rule, then small text. */
+.prose .footnotes {
+  margin-top: 2rem;
+  font-size: 0.88rem;
+}
+.prose .footnotes::before {
+  content: '';
+  display: block;
+  width: 30%;
+  border-top: 0.5px solid var(--rule);
+  margin-bottom: 0.5rem;
+}
+.prose .footnotes h2 {
+  display: none;
+}
+
+/* Link lists (the notes and blog indexes) set as a bibliography: [1], [2]. */
+.references {
+  counter-reset: ref;
+}
+.references ul {
+  padding-left: 2.6em;
+}
+.references ul > li {
+  counter-increment: ref;
+}
+.references ul > li::before {
+  content: '[' counter(ref) ']';
+  left: -2.7em;
+  width: 2.3em;
+}
+
+/* Shiki dual themes: light is inline, dark comes from CSS variables. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .astro-code,
+  :root:not([data-theme='light']) .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+}
+
+/* Narrow screens: justified text makes rivers, so set it ragged right. */
+@media (max-width: 640px) {
+  body {
+    font-size: 1.09rem;
+  }
+  .prose,
+  .abstract {
+    text-align: left;
+  }
+  .maketitle {
+    padding-top: 2.25rem;
+  }
+  .maketitle h1 {
+    font-size: 1.6rem;
+  }
+  .prose blockquote {
+    margin: 0.8rem 1em;
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.3em;
+  }
+}

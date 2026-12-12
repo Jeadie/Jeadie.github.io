@@ -1,0 +1,116 @@
+---
+import Base from './Base.astro';
+import { formatDate } from '../../../lib/entries';
+
+interface Props {
+  title: string;
+  /** Path segments shown above the title, e.g. ['note', 'hnsw']. */
+  crumbs: string[];
+  updated?: Date;
+  minutes?: number;
+  description?: string;
+}
+
+const { title, crumbs, updated, minutes, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <article>
+    <header class="head grid">
+      <p class="crumbs kicker">
+        <a href="/">Index</a>
+        {
+          crumbs.map((c, i) => (
+            <>
+              <span class="sep">/</span>
+              {i < crumbs.length - 1 ? <a href={'/' + crumbs.slice(0, i + 1).join('/')}>{c}</a> : <span>{c}</span>}
+            </>
+          ))
+        }
+      </p>
+      <h1>{title}</h1>
+    </header>
+    <div class="body grid">
+      <aside class="meta">
+        <table class="spec">
+          <tbody>
+            <tr>
+              <th scope="row">Path</th>
+              <td>/{crumbs.join('/')}</td>
+            </tr>
+            {
+              updated && (
+                <tr>
+                  <th scope="row">Updated</th>
+                  <td>
+                    <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+                  </td>
+                </tr>
+              )
+            }
+            {
+              minutes && (
+                <tr>
+                  <th scope="row">Read</th>
+                  <td>{minutes} min</td>
+                </tr>
+              )
+            }
+            <tr>
+              <th scope="row">Author</th>
+              <td>Jack Eadie</td>
+            </tr>
+          </tbody>
+        </table>
+      </aside>
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding: 3.5rem 0 2.5rem;
+  }
+  .crumbs {
+    grid-column: 1 / -1;
+    margin: 0 0 1.5rem;
+  }
+  .crumbs a {
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--signal);
+  }
+  .sep {
+    margin: 0 0.5em;
+    color: var(--signal);
+  }
+  h1 {
+    grid-column: 1 / span 10;
+    margin: 0;
+    font-size: clamp(2.25rem, 6vw, 4.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .body {
+    border-top: 2px solid var(--fg);
+    padding-top: 2rem;
+    row-gap: 2rem;
+  }
+  .meta {
+    grid-column: 1 / span 3;
+  }
+  .meta .spec {
+    position: sticky;
+    top: 5rem;
+    border-top: 0;
+  }
+  .prose {
+    grid-column: 5 / span 8;
+  }
+</style>

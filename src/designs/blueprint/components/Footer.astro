@@ -1,0 +1,72 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="sheet mono">
+      <div class="cell"><span class="k">drawn</span><span>J. Eadie</span></div>
+      <div class="cell"><span class="k">scale</span><span>1:1</span></div>
+      <div class="cell"><span class="k">year</span><span>{year}</span></div>
+      <div class="cell links">
+        <a href="https://github.com/jeadie">github</a>
+        <a href="https://www.linkedin.com/in/jack-eadie">linkedin</a>
+        <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">top ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 6rem;
+    padding-bottom: 2.5rem;
+  }
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(3, auto) 1fr;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.6rem 0.9rem;
+    border-right: 1px solid var(--border);
+  }
+  .cell:last-child {
+    border-right: 0;
+  }
+  .k {
+    color: var(--faint);
+    font-size: 0.625rem;
+  }
+  .links {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 560px) {
+    .sheet {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .links {
+      grid-column: 1 / -1;
+      justify-content: flex-start;
+      border-top: 1px solid var(--border);
+    }
+  }
+</style>

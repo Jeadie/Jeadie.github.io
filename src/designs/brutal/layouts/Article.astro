@@ -1,0 +1,107 @@
+---
+import Base, { type Tone } from './Base.astro';
+import { formatDate } from '../../../lib/entries';
+
+interface Props {
+  title: string;
+  /** Path segments shown above the title, e.g. ['note', 'hnsw']. */
+  crumbs: string[];
+  updated?: Date;
+  minutes?: number;
+  description?: string;
+}
+
+const { title, crumbs, updated, minutes, description } = Astro.props;
+
+// Each section gets its own page colour.
+const tones: Record<string, Tone> = { note: 'lilac', ideas: 'mint', blog: 'coral' };
+const tone = tones[crumbs[0]] ?? 'yellow';
+const stickers: Record<Tone, string> = {
+  cream: 'fill-yellow',
+  yellow: 'fill-coral',
+  mint: 'fill-lilac',
+  lilac: 'fill-yellow',
+  coral: 'fill-mint',
+};
+---
+
+<Base title={title} description={description} tone={tone}>
+  <article class="sheet card">
+    <header class="head">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/" class="pill">Home</a>
+        {
+          crumbs.map((c, i) =>
+            i < crumbs.length - 1 ? (
+              <a href={'/' + crumbs.slice(0, i + 1).join('/')} class:list={['pill', stickers[tone]]}>
+                {c}
+              </a>
+            ) : null,
+          )
+        }
+      </nav>
+      <h1>{title}</h1>
+      {
+        (updated || minutes) && (
+          <p class="meta">
+            {updated && (
+              <span class="stamp mono">
+                Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+              </span>
+            )}
+            {minutes && <span class="stamp mono">{minutes} min read</span>}
+          </p>
+        )
+      }
+    </header>
+    <div class="prose body">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .sheet {
+    margin-top: 2.5rem;
+    border-radius: 18px;
+    box-shadow: 10px 10px 0 var(--ink);
+    overflow: hidden;
+  }
+  .head {
+    padding: 1.75rem clamp(1.1rem, 4vw, 2.5rem) 1.5rem;
+    border-bottom: var(--border);
+    background: var(--page);
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .crumbs .pill {
+    font-size: 0.8rem;
+    text-transform: lowercase;
+  }
+  h1 {
+    margin: 0;
+    font: 400 clamp(1.8rem, 5.5vw, 2.8rem)/1.08 var(--display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.1rem 0 0;
+  }
+  .stamp {
+    padding: 0.15em 0.65em;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    background: var(--card);
+    font-size: 0.75rem;
+  }
+  .body {
+    padding: 2rem clamp(1.1rem, 4vw, 2.5rem) 2.5rem;
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import { pagePath } from '../../../lib/designs.mjs';
+const links = [
+  { href: '/cv', label: 'cv' },
+  { href: '/ideas', label: 'ideas' },
+];
+const path = pagePath(Astro.url.pathname);
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="Home">
+      <span class="mark mono" aria-hidden="true">JE</span>
+      <span class="name mono">jack eadie</span>
+    </a>
+    <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} class="mono" aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <button type="button" class="theme mono" id="theme-toggle" aria-label="Toggle blueprint and whiteprint">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark =
+      root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.25rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    /* Diagonal hatch, like a section fill. */
+    background: repeating-linear-gradient(-45deg, transparent 0 3px, var(--rule) 3px 4px);
+  }
+  .name {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  nav a {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid transparent;
+  }
+  nav a:hover {
+    border-color: var(--border);
+  }
+  nav a[aria-current='page'] {
+    color: var(--ink);
+    border: 1px dashed var(--ink);
+  }
+  .theme {
+    margin-left: 0.5rem;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    width: 1.9rem;
+    height: 1.9rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .theme:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  @media (max-width: 380px) {
+    .name {
+      display: none;
+    }
+  }
+</style>

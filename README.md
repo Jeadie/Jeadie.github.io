@@ -20,3 +20,13 @@ public/    -> copied as is (CNAME, images, downloads)
 ```
 
 A Markdown file needs no front matter. If `title` is not set, the first `# Heading` is the title. `$...$` and `$$...$$` render with KaTeX.
+
+## Design rotation
+
+The seven designs live in `src/designs/` and use the same Markdown in `src/content/`.
+The production build includes all seven. A browser picks one at random and keeps it
+for ten minutes. The next page load after expiry makes a fresh pick. Thermal Receipt
+is the default when JavaScript is disabled.
+
+Run `npm run build && npm run preview` to try the rotation locally. To work on one
+design in the dev server, run a command such as `SITE_DESIGN=blueprint npm run dev`.
