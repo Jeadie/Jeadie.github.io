@@ -1,0 +1,75 @@
+---
+import { designNames, designPrefix, pagePath } from '../lib/designs.mjs';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteTitle = 'Jack Eadie';
+const { title, description = 'Jack Eadie: database engineer at Spice AI.' } = Astro.props;
+const fullTitle = title && title !== siteTitle ? `${title} · ${siteTitle}` : siteTitle;
+const route = pagePath(Astro.url.pathname);
+const canonical = new URL(route, Astro.site);
+const buildBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+const favicon = `${buildBase}/favicon.svg`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+{import.meta.env.PROD && (
+  <script is:inline define:vars={{ route, buildBase, designNames, designPrefix }}>
+    try {
+      const url = new URL(location.href);
+      if (buildBase) {
+        // Alternate HTML is prebuilt. Restore the public URL before analytics runs.
+        url.pathname = route;
+        history.replaceState(history.state, '', url.href);
+      } else if (
+        route !== '/404' &&
+        (url.pathname === route || url.pathname === route + '.html' ||
+          url.pathname === route + '/' || (route === '/' && url.pathname === '/index.html'))
+      ) {
+        const cookieName = 'site-design';
+        const saved = document.cookie.split('; ').find((value) => value.startsWith(cookieName + '='))
+          ?.slice(cookieName.length + 1);
+        const design = designNames.includes(saved) ? saved : designNames[Math.floor(Math.random() * designNames.length)];
+        if (design !== saved) {
+          const secure = location.protocol === 'https:' ? '; Secure' : '';
+          document.cookie = cookieName + '=' + design + '; Path=/; Max-Age=600; SameSite=Lax' + secure;
+        }
+        if (design !== 'receipt') {
+          url.pathname = designPrefix + '/' + design + (route === '/' ? '/index.html' : route + '.html');
+          location.replace(url.href);
+          document.documentElement.dataset.redirecting = 'true';
+        }
+      }
+    } catch {}
+  </script>
+  <style is:inline>
+    html[data-redirecting="true"] body { visibility: hidden; }
+  </style>
+)}
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href={favicon} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content="website" />
+<script is:inline>
+  // Apply a saved theme before first paint to avoid a flash.
+  try {
+    const t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  } catch {}
+</script>
+<script is:inline>
+  if (document.documentElement.dataset.redirecting !== 'true') {
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_kjCGgJEWCnSUQIg2poH5j9h34nmTXfOgxdAoiFJyZSb',{api_host:'https://app.posthog.com'})
+  }
+</script>

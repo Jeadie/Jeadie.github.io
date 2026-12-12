@@ -1,0 +1,170 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { titleOf, updatedOf } from '../../../lib/entries';
+
+interface Props {
+  entries: CollectionEntry<'note' | 'ideas' | 'blog'>[];
+  base: string;
+  /** `checklist` is a to-do style list; `cards` are taped index cards. */
+  variant?: 'checklist' | 'cards';
+}
+
+const { entries, base, variant = 'checklist' } = Astro.props;
+const rows = entries
+  .map((e) => ({ id: e.id, title: titleOf(e), summary: e.data.summary, updated: updatedOf(e) }))
+  .sort((a, b) => (b.updated?.getTime() ?? 0) - (a.updated?.getTime() ?? 0));
+
+const handDate = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+// Small, repeatable tilts so the cards look placed by hand.
+const tilts = ['-1.4deg', '1.1deg', '-0.6deg', '1.6deg'];
+---
+
+{
+  variant === 'cards' ? (
+    <ul class="cards">
+      {rows.map((r, i) => (
+        <li class="card taped" style={`--tilt:${tilts[i % tilts.length]};--tape-tilt:${i % 2 ? '4deg' : '-3deg'}`}>
+          <a href={`${base}/${r.id}`}>
+            <span class="num hand">#{String(i + 1).padStart(2, '0')}</span>
+            <span class="title">{r.title}</span>
+            {r.summary && <span class="summary">{r.summary}</span>}
+            {r.updated && (
+              <time class="hand" datetime={r.updated.toISOString()}>
+                {handDate(r.updated)}
+              </time>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul class="checklist">
+      {rows.map((r) => (
+        <li>
+          <svg class="box" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 5.2 C9 4.2 15 4.6 19.6 4.9 C20 9.5 19.8 14.5 19.3 19.4 C14.6 19.9 9.5 19.6 4.8 19.2 C4.3 14.6 4.2 9.8 4.5 5.2 Z" />
+          </svg>
+          <a href={`${base}/${r.id}`} class="title">
+            {r.title}
+          </a>
+          {r.updated && (
+            <time class="hand" datetime={r.updated.toISOString()}>
+              {handDate(r.updated)}
+            </time>
+          )}
+          {r.summary && <p class="summary">{r.summary}</p>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  /* Checklist rows are exactly one ruled line tall. */
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--line);
+  }
+  .checklist li::before {
+    content: none;
+  }
+  .checklist li {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr auto;
+    align-items: baseline;
+    column-gap: 0.4rem;
+    min-height: var(--line);
+    line-height: var(--line);
+  }
+  .box {
+    width: 1.1rem;
+    height: 1.1rem;
+    align-self: center;
+    fill: none;
+    stroke: var(--pen);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .checklist .title {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .checklist .title:hover {
+    background: var(--hl-yellow);
+  }
+  .checklist time {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .checklist .summary {
+    grid-column: 2 / -1;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+  /* An index card: red header rule, faint blue lines. */
+  .card {
+    background-color: var(--card);
+    background-image:
+      linear-gradient(transparent 2.6rem, var(--margin) 2.6rem, var(--margin) calc(2.6rem + 1.5px), transparent calc(2.6rem + 1.5px)),
+      repeating-linear-gradient(transparent 0 calc(1.6rem - 1px), var(--rule) calc(1.6rem - 1px) 1.6rem);
+    background-position: 0 0, 0 0.2rem;
+    box-shadow:
+      0 1px 0 var(--rule),
+      0 14px 24px -16px var(--shadow);
+    transform: rotate(var(--tilt));
+    transition: transform 180ms ease;
+  }
+  .card:hover {
+    transform: rotate(0deg) translateY(-3px);
+  }
+  .card a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 9.5rem;
+    padding: 0.55rem 1.1rem 1rem;
+    text-decoration: none;
+    line-height: 1.6rem;
+  }
+  .card a:hover {
+    background: none;
+  }
+  .num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 2rem;
+    color: var(--pen);
+    margin-bottom: 0.2rem;
+  }
+  .card .title {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .card a:hover .title {
+    background: var(--hl-green);
+    border-radius: 0.3em 0.15em 0.35em 0.2em;
+  }
+  .card .summary {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .card time {
+    margin-top: auto;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Article from '../layouts/Article.astro';
+import EntryList from '../components/EntryList.astro';
+
+const ideas = await getCollection('ideas');
+// Hand-written extras (external links) that follow the generated list.
+const page = await getEntry('pages', 'ideas');
+const { Content } = page ? await render(page) : { Content: null };
+---
+
+<Article title="Ideas" crumbs={['ideas']}>
+  <EntryList entries={ideas} base="/ideas" prefix="ID" />
+  {
+    Content && (
+      <div class="extra">
+        <p class="label">external</p>
+        <Content />
+      </div>
+    )
+  }
+</Article>
+
+<style>
+  .extra {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px dashed var(--border);
+  }
+  .extra .label {
+    margin: 0 0 0.5rem;
+  }
+</style>

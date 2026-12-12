@@ -1,0 +1,119 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, titleOf, updatedOf } from '../../../lib/entries';
+
+interface Props {
+  entries: CollectionEntry<'note' | 'ideas' | 'blog'>[];
+  base: string;
+}
+
+const { entries, base } = Astro.props;
+const rows = entries
+  .map((e) => ({ id: e.id, title: titleOf(e), summary: e.data.summary, updated: updatedOf(e) }))
+  .sort((a, b) => (b.updated?.getTime() ?? 0) - (a.updated?.getTime() ?? 0));
+---
+
+<table class="index">
+  <thead>
+    <tr>
+      <th class="no" scope="col">No.</th>
+      <th scope="col">Title</th>
+      <th class="path" scope="col">Path</th>
+      <th class="date" scope="col">Updated</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((r, i) => (
+        <tr>
+          <td class="no mono">{String(i + 1).padStart(2, '0')}</td>
+          <td>
+            <a href={`${base}/${r.id}`}>{r.title}</a>
+            {r.summary && <p class="summary">{r.summary}</p>}
+          </td>
+          <td class="path mono">
+            {base}/{r.id}
+          </td>
+          <td class="date mono">
+            {r.updated && <time datetime={r.updated.toISOString()}>{formatDate(r.updated)}</time>}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .index {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th {
+    text-align: left;
+    padding: 0.5rem 1rem 0.5rem 0;
+    font: 500 0.6875rem var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 2px solid var(--fg);
+    border-bottom: 1px solid var(--fg);
+  }
+  td {
+    vertical-align: baseline;
+    padding: 0.7rem 1rem 0.7rem 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  tr:hover td {
+    background: var(--guide);
+  }
+  .no {
+    width: 3.5rem;
+    color: var(--signal);
+    font-size: 0.75rem;
+  }
+  .path {
+    width: 30%;
+    font-size: 0.75rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .date {
+    width: 7rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding-right: 0;
+    text-align: right;
+  }
+  th.date {
+    text-align: right;
+  }
+  th.no {
+    color: var(--muted);
+  }
+  a {
+    font-weight: 550;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .summary {
+    margin: 0.2rem 0 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  @media (max-width: 52rem) {
+    .path {
+      display: none;
+    }
+    .no {
+      width: 2.25rem;
+    }
+    .date {
+      width: 5.75rem;
+    }
+  }
+</style>

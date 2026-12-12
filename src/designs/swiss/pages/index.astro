@@ -1,0 +1,192 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+
+const home = await getEntry('pages', 'index');
+if (!home) throw new Error('src/content/pages/index.md is missing');
+const { Content, headings } = await render(home);
+const ideas = await getCollection('ideas');
+
+// Facts are taken from the CV and home page content; keep them in sync.
+const facts = [
+  { k: 'Role', v: 'Member of Technical Staff, Spice AI' },
+  { k: 'Since', v: 'July 2023' },
+  { k: 'Focus', v: 'Federated query, in-process analytics, distributed query, hybrid search' },
+  { k: 'Before', v: 'Marqo · Amazon · MaxwellPlus' },
+  { k: 'Study', v: 'Mathematics and software engineering, UQ' },
+];
+
+const sections = headings.filter((h) => h.depth === 2);
+const contents = [
+  ...sections.map((h, i) => ({ n: `${i + 1}.0`, label: h.text, href: `#${h.slug}` })),
+  { n: `${sections.length + 1}.0`, label: 'Ideas', href: '#ideas' },
+  { n: 'A', label: 'Curriculum vitae', href: '/cv' },
+];
+---
+
+<Base>
+  <section class="hero">
+    <p class="kicker top"><span>Personal site</span><span>jeadie.xyz</span><span>Index</span></p>
+    <div class="grid hero-grid">
+      <h1 class="name">Jack<br />Eadie<span class="dot" aria-hidden="true">.</span></h1>
+      <p class="lede">
+        Database engineer at <a href="https://spice.ai">Spice AI</a>. Notes on databases, search, and machine learning.
+      </p>
+    </div>
+  </section>
+
+  <section class="facts grid">
+    <div class="spec-col">
+      <p class="kicker label">Specification</p>
+      <table class="spec">
+        <tbody>
+          {
+            facts.map((f) => (
+              <tr>
+                <th scope="row">{f.k}</th>
+                <td>{f.v}</td>
+              </tr>
+            ))
+          }
+          <tr>
+            <th scope="row">Links</th>
+            <td>
+              <a href="https://github.com/jeadie">github.com/jeadie</a><br />
+              <a href="https://www.linkedin.com/in/jack-eadie">linkedin.com/in/jack-eadie</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <nav class="toc-col" aria-label="Contents">
+      <p class="kicker label">Contents</p>
+      <ol class="toc">
+        {
+          contents.map((c) => (
+            <li>
+              <a href={c.href}>
+                <span class="n mono">{c.n}</span>
+                <span class="t">{c.label}</span>
+                <span class="arrow mono" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </section>
+
+  <section class="about grid">
+    <p class="kicker side">About</p>
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+
+  <section class="ideas grid" id="ideas">
+    <p class="kicker side">{sections.length + 1}.0 — Ideas</p>
+    <div class="list">
+      <EntryList entries={ideas} base="/ideas" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 2.5rem 0 1.5rem;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--fg);
+  }
+  .hero-grid {
+    align-items: end;
+    row-gap: 1.5rem;
+  }
+  .name {
+    grid-column: 1 / span 8;
+    margin: 0;
+    font-size: clamp(4.5rem, 21vw, 15rem);
+    line-height: 0.82;
+    letter-spacing: -0.065em;
+    font-weight: 750;
+    margin-left: -0.05em;
+  }
+  .dot {
+    color: var(--signal);
+  }
+  .lede {
+    grid-column: 9 / span 4;
+    margin: 0 0 0.6rem;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+  }
+  .facts {
+    padding: 2.5rem 0 1rem;
+    border-top: 2px solid var(--fg);
+    row-gap: 2.5rem;
+  }
+  .label {
+    margin: 0 0 0.75rem;
+  }
+  .spec-col {
+    grid-column: 1 / span 6;
+  }
+  .toc-col {
+    grid-column: 8 / span 5;
+  }
+  .toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--fg);
+  }
+  .toc a {
+    display: grid;
+    grid-template-columns: 3rem 1fr auto;
+    align-items: baseline;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--hair);
+    text-decoration: none;
+    font-weight: 550;
+  }
+  .toc .n {
+    font-size: 0.75rem;
+    color: var(--signal);
+  }
+  .toc .arrow {
+    color: var(--muted);
+    transition: transform 120ms;
+  }
+  .toc a:hover .arrow {
+    color: var(--signal);
+    transform: translateX(3px);
+  }
+  .about,
+  .ideas {
+    margin-top: 4.5rem;
+  }
+  .side {
+    grid-column: 1 / span 3;
+    margin: 0.85rem 0 1rem;
+  }
+  .about .prose {
+    grid-column: 5 / span 8;
+  }
+  .list {
+    grid-column: 5 / span 8;
+  }
+  @media (max-width: 52rem) {
+    .top span:nth-child(3) {
+      display: none;
+    }
+  }
+</style>

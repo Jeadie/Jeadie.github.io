@@ -1,11 +1,12 @@
 ---
+import { pagePath } from '../../../lib/designs.mjs';
 const links = [
   { href: '/cv', label: 'cv' },
   { href: '/note', label: 'notes' },
   { href: '/blog', label: 'blog' },
   { href: '/ideas', label: 'ideas' },
 ];
-const path = Astro.url.pathname.replace(/\.html$/, '') || '/';
+const path = pagePath(Astro.url.pathname);
 const current = (href: string) => path === href || path.startsWith(href + '/');
 ---
 

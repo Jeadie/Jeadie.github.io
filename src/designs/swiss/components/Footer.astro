@@ -1,0 +1,54 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container grid row">
+    <div class="col a">
+      <span class="kicker">Colophon</span>
+      <p>Set in Inter Tight and JetBrains Mono. Built with Astro.</p>
+    </div>
+    <div class="col b">
+      <span class="kicker">Elsewhere</span>
+      <p>
+        <a href="https://github.com/jeadie">GitHub</a><br />
+        <a href="https://www.linkedin.com/in/jack-eadie">LinkedIn</a>
+      </p>
+    </div>
+    <div class="col c">
+      <span class="kicker">© {year}</span>
+      <p><a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Back to top ↑</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 7rem;
+    border-top: 2px solid var(--fg);
+  }
+  .row {
+    padding-top: 1rem;
+    padding-bottom: 3rem;
+    row-gap: 1.5rem;
+  }
+  .a {
+    grid-column: 1 / span 6;
+  }
+  .b {
+    grid-column: 7 / span 3;
+  }
+  .c {
+    grid-column: 10 / span 3;
+  }
+  p {
+    margin: 0.4rem 0 0;
+    font-size: 0.875rem;
+  }
+  a {
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

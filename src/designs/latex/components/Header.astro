@@ -1,0 +1,92 @@
+---
+import { pagePath } from '../../../lib/designs.mjs';
+// A fancyhdr running head: author on the left, links on the right, a rule below.
+const links = [
+  { href: '/cv', label: 'CV' },
+  { href: '/ideas', label: 'Ideas' },
+];
+const path = pagePath(Astro.url.pathname);
+---
+
+<header class="running-head">
+  <div class="container bar">
+    <a href="/" class="name"><span class="sc">Jack Eadie</span></a>
+    <nav aria-label="Main">
+      {
+        links.map((l) => (
+          <a href={l.href} class="sc" aria-current={path.startsWith(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+      <button type="button" class="invert sc" id="theme-toggle" aria-label="Toggle colour theme">
+        Invert
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const dark =
+      root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = dark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.1rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 0.5px solid var(--rule);
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+  /* The rule sits inside the text block, as in a printed running head. */
+  .running-head .container {
+    max-width: var(--measure);
+    padding-left: 0;
+    padding-right: 0;
+    width: calc(100% - 2rem);
+  }
+  .name {
+    color: var(--ink);
+  }
+  nav {
+    display: flex;
+    align-items: baseline;
+    gap: 1.1rem;
+  }
+  nav a {
+    color: var(--ink);
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 0.5px;
+    text-underline-offset: 0.2em;
+  }
+  .invert {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    font-style: italic;
+    color: var(--grey);
+    cursor: pointer;
+  }
+  .invert:hover {
+    color: var(--ink);
+    outline: 1px solid var(--box-url);
+    outline-offset: 1px;
+  }
+</style>

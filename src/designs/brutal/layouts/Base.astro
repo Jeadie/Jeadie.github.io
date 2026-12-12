@@ -1,0 +1,32 @@
+---
+import SiteHead from '../../../components/SiteHead.astro';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export type Tone = 'cream' | 'yellow' | 'mint' | 'lilac' | 'coral';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Page background colour. */
+  tone?: Tone;
+  /** Use the wide column (home page). */
+  wide?: boolean;
+}
+
+const { title, description, tone = 'cream', wide = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head><SiteHead title={title} description={description} /></head>
+  <body class={`tone-${tone}`}>
+    <Header wide={wide} />
+    <main class:list={['container', { wide }]}>
+      <slot />
+    </main>
+    <Footer wide={wide} />
+  </body>
+</html>

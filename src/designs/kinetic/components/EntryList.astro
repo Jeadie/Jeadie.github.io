@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, titleOf, updatedOf } from '../../../lib/entries';
+
+interface Props {
+  entries: CollectionEntry<'note' | 'ideas' | 'blog'>[];
+  base: string;
+  /** Larger rows for use on colour bands. */
+  big?: boolean;
+}
+
+const { entries, base, big = false } = Astro.props;
+const rows = entries
+  .map((e) => ({ id: e.id, title: titleOf(e), summary: e.data.summary, updated: updatedOf(e) }))
+  .sort((a, b) => (b.updated?.getTime() ?? 0) - (a.updated?.getTime() ?? 0));
+---
+
+<ul class:list={['entries', { big }]}>
+  {
+    rows.map((r, i) => (
+      <li>
+        <a href={`${base}/${r.id}`}>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="title">{r.title}</span>
+          {r.updated && <time datetime={r.updated.toISOString()}>{formatDate(r.updated)}</time>}
+        </a>
+        {r.summary && <p class="summary">{r.summary}</p>}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .entries {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 2px solid currentColor;
+  }
+  li {
+    border-bottom: 2px solid currentColor;
+  }
+  a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding: 0.9rem 0.6rem;
+    margin: 0 -0.6rem;
+    text-decoration: none;
+    transition: background-color 120ms, color 120ms;
+  }
+  /* Invert the row against whatever surface it sits on. */
+  a:hover,
+  a:focus-visible {
+    background: var(--surface-fg);
+    color: var(--surface-bg);
+    outline: none;
+  }
+  .num,
+  time {
+    font-family: var(--display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-stretch: 130%;
+    letter-spacing: 0.04em;
+  }
+  .title {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 750;
+    font-stretch: 110%;
+    line-height: 1.2;
+  }
+  .big .title {
+    font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+    font-weight: 850;
+    font-stretch: 105%;
+    line-height: 1.1;
+  }
+  .big a {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .summary {
+    margin: -0.4rem 0 0.9rem;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 520px) {
+    a {
+      grid-template-columns: auto 1fr;
+    }
+    time {
+      grid-column: 2;
+    }
+  }
+</style>

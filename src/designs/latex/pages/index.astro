@@ -1,0 +1,103 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Stamp from '../components/Stamp.astro';
+import EntryList from '../components/EntryList.astro';
+import { updatedOf } from '../../../lib/entries';
+
+const home = await getEntry('pages', 'index');
+if (!home) throw new Error('src/content/pages/index.md is missing');
+const { Content, headings } = await render(home);
+const ideas = await getCollection('ideas');
+const updated = updatedOf(home);
+const today = updated?.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// Contents entries for the page's own `##` sections; ideas come after them.
+const sections = headings.filter((h) => h.depth === 2);
+const ideasSection = String(sections.length + 1);
+---
+
+<Base>
+  <Stamp path="/" kind="home" date={updated} />
+  <header class="maketitle">
+    <h1>Jack Eadie</h1>
+    <p class="affil first">Member of Technical Staff, Spice AI</p>
+    <p class="contact">
+      <a href="https://github.com/jeadie">github.com/jeadie</a>{' · '}
+      <a href="https://www.linkedin.com/in/jack-eadie">linkedin.com/in/jack-eadie</a>{' · '}<a href="/cv">cv</a>
+    </p>
+    {
+      today && (
+        <p class="date">
+          <time datetime={updated!.toISOString()}>{today}</time>
+        </p>
+      )
+    }
+  </header>
+
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>
+      Database engineer. I work on federated query, search, and distributed systems at
+      {' '}<a href="https://spice.ai">Spice AI</a>.
+    </p>
+  </section>
+
+  <nav class="contents" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol class="toc">
+      {
+        sections.map((h, i) => (
+          <li class="top">
+            <span class="num">{i + 1}</span>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))
+      }
+      <li class="top">
+        <span class="num">{ideasSection}</span>
+        <a href="/ideas">Ideas</a>
+      </li>
+    </ol>
+    <EntryList entries={ideas} base="/ideas" section={ideasSection} />
+  </nav>
+
+  <div class="prose">
+    <Content />
+  </div>
+  <p class="qed" aria-hidden="true">□</p>
+</Base>
+
+<style>
+  .first {
+    margin-top: 1.2rem;
+  }
+  .contents {
+    margin: 0 0 2.25rem;
+  }
+  .contents h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.38rem;
+    font-weight: 700;
+  }
+  .toc {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .top {
+    display: flex;
+    align-items: baseline;
+    margin: 0.55rem 0 0.2rem;
+    font-weight: 700;
+  }
+  .top .num {
+    min-width: 2.2em;
+    margin-right: 0.2rem;
+  }
+  .top a {
+    color: var(--ink);
+  }
+  .top a:hover {
+    color: var(--xref);
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+// The grey, rotated identifier that arXiv prints down the left margin.
+interface Props {
+  path: string;
+  kind: string;
+  date?: Date;
+}
+const { path, kind, date } = Astro.props;
+const day = date?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<div class="stamp" aria-hidden="true">
+  jeadie.xyz{path} &nbsp;[{kind}]&nbsp; {day}
+</div>
+
+<style>
+  .stamp {
+    position: absolute;
+    top: 9rem;
+    left: max(1rem, calc(50% - var(--measure) / 2 - 6rem));
+    /* Reads bottom to top, as on an arXiv PDF. */
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    font-size: 1.45rem;
+    letter-spacing: 0.02em;
+    color: var(--faint);
+    opacity: 0.8;
+    pointer-events: none;
+    user-select: none;
+  }
+  @media (max-width: 1080px) {
+    .stamp {
+      display: none;
+    }
+  }
+</style>

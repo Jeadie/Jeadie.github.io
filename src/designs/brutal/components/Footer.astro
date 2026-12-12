@@ -1,0 +1,51 @@
+---
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class:list={['container', { wide }]}>
+  <div class="box card fill-yellow">
+    <p class="sign">Thanks for reading.</p>
+    <div class="links">
+      <a class="pill" href="https://github.com/jeadie">GitHub ↗</a>
+      <a class="pill" href="https://www.linkedin.com/in/jack-eadie">LinkedIn ↗</a>
+      <a class="pill" href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Top ↑</a>
+    </div>
+    <p class="copy">© {year} Jack Eadie</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: 5rem;
+    margin-bottom: 2rem;
+  }
+  .box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    color: var(--on-fill);
+    --ink-on: #111;
+  }
+  .sign {
+    margin: 0;
+    font: 400 1.25rem/1.2 var(--display);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .copy {
+    width: 100%;
+    margin: 0;
+    font: 400 0.75rem/1 var(--mono);
+  }
+</style>

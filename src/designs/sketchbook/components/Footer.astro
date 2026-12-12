@@ -1,0 +1,55 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="squiggle" aria-hidden="true"></span>
+    <div class="row">
+      <span class="sig hand">— J.E., {year}</span>
+      <span class="links hand">
+        <a href="https://github.com/jeadie">github</a>
+        <a href="https://www.linkedin.com/in/jack-eadie">linkedin</a>
+        <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">back to top ↑</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: calc(var(--line) * 4);
+    padding-bottom: calc(var(--line) * 2);
+  }
+  .squiggle {
+    background: var(--faint);
+    opacity: 0.7;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    justify-content: space-between;
+    align-items: baseline;
+    min-height: calc(var(--line) * 2);
+    padding-top: 0.5rem;
+  }
+  .sig {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--pen);
+  }
+  .links {
+    display: flex;
+    gap: 1.1rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+  a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--fg);
+  }
+</style>
