@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
+import Barcode from '../components/Barcode.astro';
 import Base from '../layouts/Base.astro';
 import EntryList from '../components/EntryList.astro';
 
@@ -27,7 +28,7 @@ const total = groups.reduce((n, g) => n + g.entries.length, 0);
   </section>
 
   <section class="summary" aria-label="Contents">
-    <p class="label">Contents</p>
+    <h2 class="label">Contents <span>Qty</span></h2>
     {
       groups.map((g) => (
         <p class="leader">
@@ -42,6 +43,7 @@ const total = groups.reduce((n, g) => n + g.entries.length, 0);
       <span class="dots" aria-hidden="true" />
       <span class="n">{total}</span>
     </p>
+    <Barcode />
   </section>
 
   <hr class="cut" />
@@ -89,7 +91,7 @@ const total = groups.reduce((n, g) => n + g.entries.length, 0);
     color: var(--accent);
   }
   .summary {
-    max-width: 30rem;
+
     margin: 1.5rem auto 0;
     font-size: 0.9375rem;
     text-transform: uppercase;
@@ -97,10 +99,14 @@ const total = groups.reduce((n, g) => n + g.entries.length, 0);
   }
   .summary .label {
     margin: 0 0 0.4rem;
-    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    padding: .22rem .6rem;
+    background: var(--ink);
+    color: var(--paper);
   }
   .summary .leader {
-    margin: 0.15rem 0;
+    margin: .25rem .6rem;
   }
   .summary a {
     text-decoration: none;
@@ -113,6 +119,12 @@ const total = groups.reduce((n, g) => n + g.entries.length, 0);
     padding-top: 0.4rem;
     border-top: 2px solid var(--ink);
     font-weight: 700;
+    color: var(--accent);
+    font-size: 1.35rem;
+  }
+  .summary :global(svg) {
+    margin-top: 1.75rem;
+    height: 2.25rem;
   }
   .group {
     margin-top: 2.75rem;

@@ -22,8 +22,9 @@ const ideasSection = String(sections.length + 1);
     <h1>Jack Eadie</h1>
     <p class="affil first">Member of Technical Staff, Spice AI</p>
     <p class="contact">
-      <a href="https://github.com/jeadie">github.com/jeadie</a>{' · '}
-      <a href="https://www.linkedin.com/in/jack-eadie">linkedin.com/in/jack-eadie</a>{' · '}<a href="/cv">cv</a>
+      <a href="https://github.com/jeadie">github.com/jeadie</a>
+      <a href="https://www.linkedin.com/in/jack-eadie">linkedin.com/in/jack-eadie</a>
+      <a href="/cv">cv</a>
     </p>
     {
       today && (
@@ -38,40 +39,71 @@ const ideasSection = String(sections.length + 1);
     <h2>Abstract</h2>
     <p>
       Database engineer. I work on federated query, search, and distributed systems at
-      {' '}<a href="https://spice.ai">Spice AI</a>.
+      {' '}<a href="https://spice.ai">Spice&nbsp;AI</a>.
     </p>
   </section>
 
-  <nav class="contents" aria-label="Contents">
-    <h2>Contents</h2>
-    <ol class="toc">
-      {
-        sections.map((h, i) => (
-          <li class="top">
-            <span class="num">{i + 1}</span>
-            <a href={`#${h.slug}`}>{h.text}</a>
-          </li>
-        ))
-      }
-      <li class="top">
-        <span class="num">{ideasSection}</span>
-        <a href="/ideas">Ideas</a>
-      </li>
-    </ol>
-    <EntryList entries={ideas} base="/ideas" section={ideasSection} />
-  </nav>
+  <div class="columns">
+    <nav class="contents" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol class="toc">
+        {
+          sections.map((h, i) => (
+            <li class="top">
+              <span class="num">{i + 1}</span>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))
+        }
+        <li class="top">
+          <span class="num">{ideasSection}</span>
+          <a href="/ideas">Ideas</a>
+        </li>
+      </ol>
+      <EntryList entries={ideas} base="/ideas" section={ideasSection} />
+    </nav>
 
-  <div class="prose">
-    <Content />
+    <div class="prose">
+      <Content />
+    </div>
   </div>
   <p class="qed" aria-hidden="true">□</p>
 </Base>
 
 <style>
+  :global(body:has(.columns)) { --measure: 55rem }
+  .maketitle h1 {
+    font-size: clamp(3.5rem, 8vw, 5.25rem);
+    letter-spacing: -.045em;
+    line-height: 1;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+    gap: 3rem;
+    border-top: 3px double var(--rule);
+    padding-top: 2rem;
+  }
+  @media (max-width: 49rem) {
+    .columns { display: block }
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.25em;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 33rem) {
+    .contact { flex-direction: column }
+    .abstract { text-align: left; text-wrap: pretty }
+  }
   .first {
     margin-top: 1.2rem;
   }
   .contents {
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
     margin: 0 0 2.25rem;
   }
   .contents h2 {
